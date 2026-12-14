@@ -2669,6 +2669,46 @@ body.ui-a:not(.teach) .jd-card,body.ui-a:not(.teach) .sw-card,body.ui-a:not(.tea
 .ac-pol .g{background:#E3F4EA;color:#14532D}.ac-pol .l{background:hsl(7,85%,94%);color:#8A1C10}
 .ac-pol-r span{font-size:13px;line-height:1.45;padding:8px;border-radius:10px;font-weight:700}
 
+/* 12-15 은수 2차(b-d7): 사연 두 장 — 그림 장 / 글 장 */
+body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-pic .story,
+body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-pic .a-rethink,
+body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-txt .a-rethink { display: none !important; }
+body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-txt .d2-pic { height: 92px !important; min-height: 0 !important; pointer-events: none; opacity: .85; }
+body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-txt .d2-pic .d2-grab, body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-txt .d2-pic .d2-st { display: none; }
+body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-txt .a-pair, body.ui-d2:not(.teach) .cards.d2-deck > .card.s2-pic .a-pair { display: none !important; }
+.s2-head { scroll-margin-top: 70px; }
+.s2-head { margin: 10px 0 8px; font-size: 15px; line-height: 1.5; color: #3A4050; }
+.s2-head.txt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.s2-chose { font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #fff; }
+.s2-chose.in { background: #4F78B0; } .s2-chose.out { background: #B8694A; }
+.s2-say { flex: 1 1 100%; }
+.s2-again { border: 0; background: none; color: #4F78B0; font-weight: 700; text-decoration: underline; padding: 0; font: inherit; cursor: pointer; }
+.story.s2-mark { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.story.s2-mark .w { cursor: pointer; border-radius: 4px; padding: 0 1px; }
+.story.s2-mark .w.s2-sel { background: #C9D8EE; box-shadow: 0 0 0 2px #C9D8EE; }
+.story.s2-mark .w.s2-same { background: #FFE27A; }
+.story.s2-mark .w.s2-diff { background: hsl(205,90%,88%); text-decoration: underline 2px hsl(205,70%,45%); }
+.story.s2-mark .w.s2-idk { background: none; text-decoration: underline dotted 2px #8A90A0; }
+.s2-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; color: #6E7484; margin: 8px 0 4px; }
+.s2-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; }
+.s2-legend i.s2-same, .s2-tag.s2-same { background: #FFE27A; }
+.s2-legend i.s2-diff, .s2-tag.s2-diff { background: hsl(205,90%,88%); }
+.s2-legend i.s2-idk, .s2-tag.s2-idk { background: #E6E8EE; }
+.s2-list { display: grid; gap: 6px; margin: 4px 0 6px; }
+.s2-none { color: #6E7484; font-size: 14px; margin: 4px 0; }
+.s2-row { display: flex; align-items: center; gap: 8px; background: #F5F6F8; border-radius: 10px; padding: 6px 8px; }
+.s2-tag { flex: none; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; color: #161B2E; }
+.s2-txt { flex: 1; font-size: 14px; }
+.s2-del { flex: none; border: 0; background: none; color: #8A90A0; font-size: 16px; width: 32px; height: 32px; cursor: pointer; }
+.s2-pop { margin: 8px 0; padding: 12px; border: 3px solid #161B2E; border-radius: 16px; background: #fff; box-shadow: 4px 4px 0 #161B2E; }
+.s2-q { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.s2-btns { display: flex; gap: 8px; } .s2-btns.sm { justify-content: flex-end; margin-top: 8px; }
+.s2-b { flex: 1; min-height: 48px; border: 2px solid #161B2E; border-radius: 12px; font: inherit; font-weight: 800; font-size: 15px; color: #161B2E; cursor: pointer; }
+.s2-b.s2-same { background: #FFE27A; } .s2-b.s2-diff { background: hsl(205,90%,88%); } .s2-b.s2-idk { background: #E6E8EE; }
+.s2-x { border: 0; background: none; font: inherit; color: #6E7484; padding: 6px 8px; cursor: pointer; }
+.s2-next { flex: 1; min-height: 56px; border: 0; border-radius: 999px; background: #161B2E; color: #fff; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; }
+.s2-end { flex: 1; font-size: 13px; color: #6E7484; text-align: right; }
+
 </style>
 
 <div class="wrap">
@@ -7764,7 +7804,101 @@ body.ui-a:not(.teach) .jd-card,body.ui-a:not(.teach) .sw-card,body.ui-a:not(.tea
   }
   /* sort: 사연 카드 더미 (한 장씩, 그림 부분을 잡고 밀면 넣기/빼기, 글은 형광펜 전용). 넣기·빼기 판정은 기존 단추를 그대로 누름 */
   var D2RES = { s1: 1, s2: 1, s3: 1, s4: 1, s5: 1, s6: 1, s7: 1, s8: 1, p1: 1, p2: 1, p3: 1, p4: 1, p5: 1, p6: 1, p7: 1, p8: 1, o1: 1, o2: 1, o3: 1, o4: 1, o5: 1, o6: 1, o7: 1, o8: 1, n1: 1, n2: 1, n3: 1 }, d2At = {};
+  /* 12-15 은수 2차(b-d7): 사연 카드를 두 장으로 — ① 그림만 보고 밀어서 넣기/빼기 → ② 같은 카드의 글을 다시 보고, 손가락으로 쭉 그은 말에 '같은 데/다른 데/잘 모르겠어'를 붙임 */
+  var s2Back = {}, s2Go = null, S2K = { same: "같은 데", diff: "다른 데", idk: "잘 모르겠어" };
+  function s2Ours() { return setKey === "opp" ? "내 토요일" : "우리 반 이야기"; }
+  function s2Tags(cid) { state.rk2 = state.rk2 || {}; return state.rk2[cid] || []; }
+  function s2Sync(cid) {
+    var t = s2Tags(cid), hl = {}, rk = {};
+    t.forEach(function (x) { for (var i = x.s; i <= x.e; i += 1) { hl[i] = 1; } if (rk[x.k] == null) { rk[x.k] = x.s; } });
+    state.hl = state.hl || {}; state.hl[cid] = Object.keys(hl).map(Number).sort(function (a, b) { return a - b; });
+    state.rk = state.rk || {}; state.rk[cid] = rk; save(); try { updateCount(); hlCount(); } catch (e) { /* ignore */ }
+  }
+  function s2Paint(p, cid) {
+    var ws = p.querySelectorAll(".w"), t = s2Tags(cid);
+    Array.prototype.forEach.call(ws, function (w, i) {
+      var k = ""; t.forEach(function (x) { if (i >= x.s && i <= x.e) { k = x.k; } });
+      w.classList.remove("on", "s2-same", "s2-diff", "s2-idk", "s2-sel"); if (k) { w.classList.add("s2-" + k); }
+    });
+  }
+  function s2List(box, c, p) {
+    box.textContent = "";
+    var t = s2Tags(c.id).slice().sort(function (a, b) { return a.s - b.s; }), ws = Array.prototype.map.call(p.querySelectorAll(".w"), function (w) { return w.textContent; });
+    if (!t.length) { box.appendChild(el("p", { class: "s2-none", text: "아직 그은 말이 없어. 까닭이 보이는 말을 손가락으로 쭉 그어 봐." })); return; }
+    t.forEach(function (x) {
+      box.appendChild(el("div", { class: "s2-row" }, [el("span", { class: "s2-tag s2-" + x.k, text: S2K[x.k] }), el("span", { class: "s2-txt", text: ws.slice(x.s, x.e + 1).join(" ") }),
+        el("button", { type: "button", class: "s2-del", "aria-label": "지우기", text: "✕", onclick: function () { state.rk2[c.id] = s2Tags(c.id).filter(function (y) { return y !== x; }); s2Sync(c.id); s2Paint(p, c.id); s2List(box, c, p); try { gdRefresh(); } catch (e) { /* ignore */ } } })]));
+    });
+  }
+  function s2Pop(c, p, box, s, e) {
+    var old = document.getElementById("s2-pop"); if (old) { old.remove(); }
+    var ws = p.querySelectorAll(".w"), last = ws[e], words = Array.prototype.slice.call(ws, s, e + 1).map(function (w) { return w.textContent; }).join(" ");
+    function done() { pop.remove(); Array.prototype.forEach.call(ws, function (w) { w.classList.remove("s2-sel"); }); }
+    function put(k) {
+      var t = s2Tags(c.id).filter(function (x) { return x.e < s || x.s > e; });
+      if (k) { t.push({ s: s, e: e, k: k }); }
+      state.rk2[c.id] = t; s2Sync(c.id); done(); s2Paint(p, c.id); s2List(box, c, p); try { gdRefresh(); } catch (er) { /* ignore */ }
+    }
+    var had = s2Tags(c.id).some(function (x) { return !(x.e < s || x.s > e); });
+    var pop = el("div", { class: "s2-pop", id: "s2-pop", role: "dialog", "aria-label": "그은 말 고르기" }, [
+      el("p", { class: "s2-q" }, [el("b", { text: "“" + words + "”" }), el("span", { text: " 이 말은 " + s2Ours() + "와(과)…" })]),
+      el("div", { class: "s2-btns" }, [
+        el("button", { type: "button", class: "s2-b s2-same", id: "s2-same", text: "같은 데", onclick: function () { put("same"); } }),
+        el("button", { type: "button", class: "s2-b s2-diff", id: "s2-diff", text: "다른 데", onclick: function () { put("diff"); } }),
+        el("button", { type: "button", class: "s2-b s2-idk", id: "s2-idk", text: "잘 모르겠어", onclick: function () { put("idk"); } })]),
+      el("div", { class: "s2-btns sm" }, [had ? el("button", { type: "button", class: "s2-x", text: "표시 지우기", onclick: function () { put(null); } }) : null,
+        el("button", { type: "button", class: "s2-x", id: "s2-cancel", text: "취소", onclick: done })])
+    ]);
+    p.parentNode.insertBefore(pop, p.nextSibling);
+    try { pop.scrollIntoView({ block: "nearest", behavior: uiaReduce() ? "auto" : "smooth" }); } catch (er) { /* ignore */ }
+  }
+  function s2Drag(p, c, box) {
+    if (p._s2) { return; } p._s2 = true; p.classList.add("s2-mark");
+    var ws = function () { return Array.prototype.slice.call(p.querySelectorAll(".w")); }, a = null, b = null;
+    function idx(x, y) { var t = document.elementFromPoint(x, y); return t && t.classList && t.classList.contains("w") && p.contains(t) ? ws().indexOf(t) : -1; }
+    function show() { var lo = Math.min(a, b), hi = Math.max(a, b); ws().forEach(function (w, i) { w.classList.toggle("s2-sel", i >= lo && i <= hi); }); }
+    p.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); }, true);
+    p.addEventListener("pointerdown", function (e) { var i = idx(e.clientX, e.clientY); if (i < 0) { return; } e.preventDefault(); a = b = i; show(); try { p.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ } });
+    p.addEventListener("pointermove", function (e) { if (a == null) { return; } var i = idx(e.clientX, e.clientY); if (i >= 0 && i !== b) { b = i; show(); } });
+    function up() { if (a == null) { return; } var lo = Math.min(a, b), hi = Math.max(a, b); a = b = null; s2Pop(c, p, box, lo, hi); }
+    p.addEventListener("pointerup", up); p.addEventListener("pointercancel", function () { a = b = null; ws().forEach(function (w) { w.classList.remove("s2-sel"); }); });
+    p.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("w")) { e.preventDefault(); e.stopPropagation(); var i = ws().indexOf(e.target); s2Pop(c, p, box, i, i); } }, true);
+  }
   function d2Deck() {
+    d2Deck0();
+    var cards = document.querySelector("#main .cards.d2-deck"), bar = document.getElementById("d2-deckbar"); if (!cards || !bar || document.body.classList.contains("teach")) { return; }
+    var list = Array.prototype.filter.call(cards.querySelectorAll(":scope > .card[data-cid]"), function (x) { return !x.classList.contains("ours"); });
+    var at = Math.max(0, Math.min(list.length - 1, d2At[setKey] || 0)), card = list[at], cid = card.getAttribute("data-cid");
+    var c = cases().filter(function (x) { return x.id === cid; })[0]; if (!c) { return; }
+    var decided = !!(state.picks[cid] || (state.outs || {})[cid]), txt = decided && !s2Back[cid];
+    list.forEach(function (x) { x.classList.remove("s2-pic", "s2-txt"); });
+    card.classList.add(txt ? "s2-txt" : "s2-pic");
+    Array.prototype.forEach.call(cards.querySelectorAll(".s2-head, .s2-list, .s2-legend, .s2-pop"), function (x) { x.remove(); });
+    var rb = bar.querySelector(".d2-rb"), pv = document.getElementById("d2-prev"), nx = document.getElementById("d2-next");
+    if (!txt) {
+      card.insertBefore(el("p", { class: "s2-head pic" }, [el("b", { text: "그림만 보고 골라 봐. " }), el("span", { text: s2Ours() + "와 속이 같아 보이면 오른쪽(넣기), 아니면 왼쪽(빼기)으로 밀어." })]), card.firstChild);
+      return;
+    }
+    var inn = !!state.picks[cid], p = card.querySelector(".story");
+    card.insertBefore(el("div", { class: "s2-head txt" }, [
+      el("span", { class: "s2-chose " + (inn ? "in" : "out"), text: inn ? "✓ 넣기" : "✕ 빼기" }),
+      el("span", { class: "s2-say", text: "이번엔 글을 읽고, 왜 그렇게 골랐는지 보이는 말을 손가락으로 쭉 그어 봐." }),
+      el("button", { type: "button", class: "s2-again", id: "s2-again", text: "그림으로 다시 고르기", onclick: function () { s2Back[cid] = 1; d2Deck(); } })]), card.firstChild);
+    if (s2Go === cid) { s2Go = null; try { card.querySelector(".s2-head").scrollIntoView({ block: "start", behavior: uiaReduce() ? "auto" : "smooth" }); } catch (e) { /* ignore */ } }
+    if (p) {
+      var box = el("div", { class: "s2-list", "aria-live": "polite" });
+      p.parentNode.insertBefore(box, p.nextSibling);
+      var lg = el("p", { class: "s2-legend" }, [el("i", { class: "s2-same" }), el("span", { text: "같은 데 " }), el("i", { class: "s2-diff" }), el("span", { text: "다른 데 " }), el("i", { class: "s2-idk" }), el("span", { text: "잘 모르겠어" })]);
+      box.parentNode.insertBefore(lg, box);
+      s2Drag(p, c, box); s2Paint(p, cid); s2List(box, c, p);
+    }
+    rb.textContent = "";
+    rb.appendChild(el("button", { type: "button", class: "d2-r mid", id: "d2-prev", "aria-label": "이전 사연", disabled: at === 0, onclick: function () { pv && pv.click(); } }, [el("b", { text: "‹" })]));
+    rb.appendChild(el("span", { class: "d2-n", text: "사연 " + (at + 1) + " / " + list.length }));
+    rb.appendChild(at < list.length - 1 ? el("button", { type: "button", class: "s2-next", id: "s2-next", onclick: function () { nx && nx.click(); } }, [el("span", { text: "다음 사연" }), el("b", { text: " ›" })])
+      : el("span", { class: "s2-end", text: "마지막 사연이야. 아래에서 이름 붙이러 가." }));
+  }
+  function d2Deck0() {
     if (state.step !== 1) { return; }
     var cards = document.querySelector("#main .cards"); if (!cards || !cards.querySelector(".a-pair")) { return; }
     var list = Array.prototype.filter.call(cards.querySelectorAll(":scope > .card[data-cid]"), function (c) { return !c.classList.contains("ours"); });
@@ -7787,7 +7921,7 @@ body.ui-a:not(.teach) .jd-card,body.ui-a:not(.teach) .sw-card,body.ui-a:not(.tea
     var old = document.getElementById("d2-deckbar"); if (old) { old.remove(); }
     var cur = list[at], cid = cur.getAttribute("data-cid");
     function goto(i) { d2At[setKey] = Math.max(0, Math.min(list.length - 1, i)); d2Deck(); try { document.getElementById("d2-deckbar").scrollIntoView({ block: "nearest" }); } catch (e) { /* ignore */ } }
-    function act(kind) { var b = document.getElementById(kind + "-" + cid); if (b && !b.disabled) { b.click(); } }
+    function act(kind) { delete s2Back[cid]; s2Go = cid; var b = document.getElementById(kind + "-" + cid); if (b && !b.disabled) { b.click(); } d2Deck(); }
     var segs = el("div", { class: "d2-segs" }, list.map(function (c, i) { var id = c.getAttribute("data-cid"); return el("i", { class: (i === at ? "cur " : "") + (state.picks[id] ? "in" : (state.outs || {})[id] ? "out" : "") }); }));
     var bar = el("div", { class: "d2-deckbar", id: "d2-deckbar" }, [
       segs,
@@ -7811,7 +7945,7 @@ body.ui-a:not(.teach) .jd-card,body.ui-a:not(.teach) .sw-card,body.ui-a:not(.tea
       if (Math.abs(dx) > 110) {
         card.classList.add(dx > 0 ? "fly-r" : "fly-l");
         var kind = dx > 0 ? "in" : "out";
-        window.setTimeout(function () { card.classList.remove("fly-r", "fly-l"); set(0); var b = document.getElementById(kind + "-" + cid); if (b && !b.disabled) { b.click(); } d2Deck(); }, 260);
+        window.setTimeout(function () { card.classList.remove("fly-r", "fly-l"); set(0); delete s2Back[cid]; s2Go = cid; var b = document.getElementById(kind + "-" + cid); if (b && !b.disabled) { b.click(); } d2Deck(); }, 260);
       } else { set(0); }
     }
     pic.addEventListener("pointerup", up); pic.addEventListener("pointercancel", up);
@@ -8771,9 +8905,8 @@ body.ui-a:not(.teach) .jd-card,body.ui-a:not(.teach) .sw-card,body.ui-a:not(.tea
         var cid = card.getAttribute("data-cid"), on = state.picks[cid] || (state.outs || {})[cid];
         if (on) {
           var rk = (state.rk || {})[cid] || {}, hl = hlSet(cid).length;
-          if (!hl) { return "그렇게 고른 까닭이 보이는 말을 눌러 그어."; }
-          if (rk.same == null) { return "같은 데 하나만 눌러 봐."; }
-          if (rk.diff == null) { return "이번엔 다른 데 하나."; }
+          if (!hl) { return "까닭이 보이는 말을 손가락으로 쭉 그어 봐."; }
+          if (rk.same == null && rk.diff == null && rk.idk == null) { return "그은 말이 같은 데인지 다른 데인지 골라."; }
           return "좋아. 다음 사연으로 가.";
         }
       }
