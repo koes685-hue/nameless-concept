@@ -1,7 +1,7 @@
 /* 물빛동(/b/) 설치형 앱 캐시.
    화면(index.html)은 네트워크가 4초 안에 답하면 새것을 열어서 고친 판이 바로 보이고, 안 되면 저장해 둔 판을 열어.
    그림·글꼴·라이브러리는 저장해 둔 것을 먼저 쓰고 뒤에서 새로 받아 둬. 영상(mp4)과 반 연결은 저장하지 않아. */
-var VERSION = "mulbit-202612142137";
+var VERSION = "mulbit-202612142305";
 var CORE = ["./", "index.html", "muldong.js", "manifest.webmanifest", "../icon-180.png", "../icon-192.png", "../icon-512.png",
   "../vendor/fonts/fonts.css", "../vendor/html2canvas.min.js", "../vendor/jspdf.umd.min.js", "../vendor/peerjs.min.js", "../vendor/qrcode.js", "fonts/PretendardVariable.woff2"];
 self.addEventListener("install", function (e) {

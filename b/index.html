@@ -2612,6 +2612,7 @@ body.tp-on>#lbd-proj#lbd-proj{display:flex!important}
 @media print{body.lbd-printing>*:not(#lbd-rep){display:none!important}.lbd-rep{position:static;background:none;padding:0}.lbd-rep-bar{display:none}.lbd-rep-pg{max-width:none;padding:0;border-radius:0}@page{size:A4;margin:14mm}}
 
 .sp-copy{position:absolute;left:0;right:0;top:max(12px,env(safe-area-inset-top));margin:0;text-align:center;font-size:11px;color:rgba(40,40,60,.62);z-index:3;pointer-events:none}.pg-copy{font-size:9px;color:#A3A3A3}
+.dg-over{position:fixed;inset:0;z-index:9999;background:rgba(26,34,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}.dg-card{background:#FFFDF7;border-radius:20px;padding:24px 20px;max-width:360px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}.dg-card h2{margin:0 0 10px;font-size:21px}.dg-card p{margin:0 0 16px;font-size:15px;line-height:1.55;color:#4F5869}.dg-go{display:block;width:100%;margin:0 0 10px;min-height:48px;font-size:16px}.dg-card .dg-small{font-size:13px;margin:6px 0 0}@media (max-width:600px){body.tp-on .tp-top{flex-wrap:wrap;row-gap:8px;min-width:0;max-width:100%}body.tp-on .tp-top>*{min-width:0;max-width:100%}body.tp-on .tp-who{flex-wrap:wrap}body.tp-on .tp-foot .tp-say{flex:1 1 100%;width:100%}body.tp-on .tp-foot .tp-say p{font-size:18px}body.tp-on .tp-foot .tp-btn{flex:1 1 auto}body.tp-on .tp-more{position:static;transform:none;display:block;margin:10px auto 0;white-space:normal;text-align:center}body.tp-on .lbd-fab{min-height:44px;font-size:14px;padding:0 16px}body.tp-on .tp{height:auto!important;min-height:100vh}body.tp-on .tp-main{flex:0 0 auto!important;height:auto!important;min-height:0}body.tp-on .tp-tiles{gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}body.tp-on .tp-tile{width:min(92px,26vw)!important;height:min(92px,26vw)!important;flex:none}body.tp-on .tp-tile>div{font-size:46px!important;border-radius:20px}body.tp-on .tp-more{position:static!important;transform:none!important;align-self:stretch;max-width:100%;box-sizing:border-box;padding:4px 16px;white-space:normal!important;text-align:center;margin:10px 0 0}body.tp-on .tp-hero{height:auto!important;min-height:0!important;padding:18px 20px 20px;box-sizing:border-box}body.tp-on .tp-hero>*{text-shadow:0 1px 6px rgba(10,16,40,.75)}body.tp-on .tp-hero .tp-pill{text-shadow:none}body.tp-on .tp-hero{box-shadow:inset 0 0 0 999px rgba(15,22,50,.42),var(--tsh)}body.tp-on .tp-mrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}body.tp-on .tp-big{white-space:nowrap;font-size:60px!important}body.tp-on .tp-ladder{flex-wrap:wrap;gap:10px}body.tp-on .tp-ladder>*{flex:1 1 140px;min-width:0}body.tp-on .tp-ladder b{overflow-wrap:anywhere}body.tp-on .tp-hero>*{position:static!important;inset:auto!important}body.tp-on .tp-hero .tp-pill{display:inline-block;margin:0 0 10px}body.tp-on .tp .tp-main .tp-sc{min-width:0!important;max-width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr)!important}body.tp-on .tp-sc>*{max-width:100%;box-sizing:border-box}body.tp-on .lbd-fab{position:static;display:block;margin:12px auto 20px;box-shadow:0 3px 0 var(--navy-d,#131c40)}body.tp-on #tp{padding-bottom:0}html,body{overflow-x:hidden}}
 </style>
 
 <div class="wrap">
@@ -10272,7 +10273,20 @@ body.tp-on>#lbd-proj#lbd-proj{display:flex!important}
   function canFrame() { return !IN_CLAUDE && /^https?:$/.test(window.location.protocol); }
   /* 1-minute tour: a teacher screen with 24 demo students, and (on a wide screen) one real student phone
      beside it that the visitor can use. Everything runs inside this browser, so it needs no network. */
-  function startDemo() {
+  function demoPhoneGate() {
+    var o = el("div", { class: "dg-over", role: "dialog", "aria-label": "1분 체험 안내" }, [
+      el("div", { class: "dg-card" }, [
+        el("h2", { text: "1분 체험은 컴퓨터용이에요" }),
+        el("p", { text: "교사 화면과 학생 폰을 한 화면에 나란히 보여 줘서, 폰에서는 화면이 좁아요. 폰으로는 학생이 되어 직접 해 보는 걸 추천해요." }),
+        el("button", { type: "button", class: "primary dg-go", id: "dg-student", text: "학생으로 해 보기", onclick: function () { try { window.location.replace(baseUrl()); } catch (e) { window.location.href = baseUrl(); } } }),
+        el("button", { type: "button", class: "ghost dg-go", id: "dg-teacher", text: "그래도 교사 화면 보기", onclick: function () { o.remove(); startDemo(true); } }),
+        el("p", { class: "dg-small", text: "컴퓨터에서 같은 주소를 열면 교사 화면과 학생 폰이 함께 보여요." })
+      ])
+    ]);
+    document.body.appendChild(o);
+  }
+  function startDemo(force) {
+    if (!force && !CLS.role && (window.innerWidth || 1000) < 760) { demoPhoneGate(); return; }
     if (CLS.role) { leaveClass(); }
     CLS.demo = true;
     try { if (!/[?&]demo=1/.test(window.location.search) && canFrame()) { window.history.replaceState(null, "", baseUrl() + "?demo=1"); } } catch (e) { /* ignore */ }
