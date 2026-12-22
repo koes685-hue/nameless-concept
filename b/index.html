@@ -10505,6 +10505,7 @@ body.ui-d2:not(.teach) .hand.c-red{color:var(--paper-red)}body.ui-d2:not(.teach)
   function tpWhy(t) { d2Toast(t); var o = document.getElementById("d2-toast"); if (o) { o.classList.add("tp-why"); window.clearTimeout(o._t); o._t = window.setTimeout(function () { o.classList.remove("on"); }, 6000); } }
   function tpAct(ids) {
     var T = teach.T, bl = document.getElementById(ids[0]);
+    if (bl && bl.disabled) { renderTeacherScreen(); bl = document.getElementById(ids[0]); }
     if (bl && bl.disabled && (ids[0] === "t-g-start" || ids[0] === "t-vote")) { tpWhy(ids[0] === "t-g-start" ? "학생이 2명부터 시작할 수 있어. 혼자 둘러보는 중이면 아래 ‘선생님 도구’에서 시연용 학생 24명을 넣어." : "이름이 두 개는 나와야 투표할 수 있어. 하나뿐이면 옆 단추 ‘진짜 이름 열기’로 넘어가."); return; }
     if (ids[0] === "tp-two") { tSet({ jd: Object.assign({}, T.jd || {}, { n: 2, asked: true }) }); return; }
     if (ids[0] === "tp-flip") { tpFlip[T.set + CLS.code] = 1; tpLast = ""; tpRender(); tSet({ flip: T.set }); return; }
