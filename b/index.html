@@ -2850,6 +2850,147 @@ body.ui-d2:not(.teach) #main #name-input::placeholder{color:#596071}
 html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
 .mk-land{width:100%}
 
+/* b-d12 활동 뒤 줄이기 */
+.sh-card{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.sh-card.drag{cursor:grabbing;z-index:3}
+.sh-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:#161B2E;color:#fff;font-size:15px;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .12s;pointer-events:none}
+.sh-badge.on{opacity:1}.sh-badge.n{background:#B0583A}
+.sh-track{margin:14px 0 4px}
+.sh-ends{display:flex;justify-content:space-between;font-size:15px;font-weight:800;color:#161B2E;margin-bottom:6px}
+.sh-zs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.sh-z{appearance:none;border:0;background:none;padding:8px 0 6px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 13px/1.2 inherit;font-family:inherit;color:#596071;cursor:pointer;border-radius:12px}
+.sh-z i{display:block;width:14px;height:14px;border-radius:50%;border:2px solid #B9C0CC;background:#fff;transition:transform .12s,background .12s}
+.sh-z:nth-child(1) i,.sh-z:nth-child(6) i{width:24px;height:24px}.sh-z:nth-child(2) i,.sh-z:nth-child(5) i{width:19px;height:19px;margin:2.5px 0}.sh-z:nth-child(3) i,.sh-z:nth-child(4) i{margin:5px 0}
+.sh-z.on{color:#161B2E}.sh-z.on i{background:#161B2E;border-color:#161B2E;transform:scale(1.15)}.sh-z.n.on i{background:#B0583A;border-color:#B0583A}
+.sh-z:focus-visible{outline:3px solid #3A679F;outline-offset:1px}
+.sh-how{margin:4px 0 0;text-align:center;font-size:14px;color:#596071;font-weight:700}
+.sh-strip{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#EEF3F8;animation:shIn .3s ease-out}
+.sh-st1{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;align-items:baseline}.sh-st1 b{font-weight:900}.sh-st1 span{font-weight:800}.sh-st1 em{font-style:normal;color:#596071;margin-left:auto;font-variant-numeric:tabular-nums}
+.sh-st2{margin:4px 0 0;font-size:15px;line-height:1.5}
+@keyframes shIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.sh-tagb{appearance:none;border:0;cursor:pointer;font:inherit}
+.s2-tag.sh-tagb::after{content:" ⇄";opacity:.6}
+body[data-step="1"].ui-d2:not(.teach) #a-todo,body[data-step="1"].ui-d2:not(.teach) #gd-link,body[data-step="1"].ui-d2:not(.teach) #ac-todo,body[data-step="1"].ui-d2:not(.teach) .panel>.guide,body[data-step="1"].ui-d2:not(.teach) .bar-note{display:none!important}
+.sh-lead{margin:4px 0 14px;font-size:16px;line-height:1.55}
+.sh-save{margin:14px 0 0}.sh-save .save-row{display:grid;gap:8px}
+.sh-name{margin:10px 0 0}.sh-name summary{cursor:pointer;font-size:15px;font-weight:700;color:#596071;padding:10px 0}
+.sh-more{margin:26px 0 0}.sh-more:empty{display:none}.sh-more h3{margin:0;font-size:19px}.sh-md{margin:4px 0 12px;font-size:15px;color:#596071}
+.sh-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:720px){.sh-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sh-tile{appearance:none;text-align:left;font-family:inherit;color:#161B2E;border:1.5px solid #D5DAE2;border-radius:16px;background:#fff;padding:0 0 12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s}
+.sh-tile:active{transform:scale(.98)}
+.sh-pic{display:block;height:84px;background:#DBDCE0 center/cover no-repeat;margin-bottom:10px}
+#sh-pc .sh-pic{background-size:56px}
+.sh-tile b{font-size:16px;line-height:1.3;padding:0 12px;word-break:keep-all}.sh-tile span{font-size:14px;color:#596071;padding:3px 12px 0}
+.sh-tile.done{background:#F4F5F7}.sh-tile.done b::before{content:"✓ "}
+.sh-foot{margin:26px 0 0;padding-top:14px;border-top:1px solid #E3E6EC;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sh-foot>button{min-height:44px;font-size:14px;width:auto}
+.sh-foot .wipe-row{flex:1 1 100%;margin:0}
+#sh-more [hidden],#fx-note[hidden],#lbd-note[hidden],#d2-pov[hidden],#pc-box[hidden]{display:none!important}
+.lbd-sh #d2-pov,.lbd-sh #pc-box{margin:0;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.sh-strip{animation:none}}
+.jd-box{scroll-margin-top:124px}
+body[data-step="2"].ui-d2:not(.teach) #gd-link,body[data-step="2"].ui-d2:not(.teach) #ac-todo{display:none!important}
+body.ui-d2:not(.teach) #main .jd-box .jd-q{margin:14px 0 0}
+body.ui-d2:not(.teach) #main .sh-foot>button,body.ui-d2:not(.teach) #main .sh-foot .wipe-row button{min-height:44px;padding:0 4px;border:0!important;background:none!important;box-shadow:none!important;color:#596071;text-decoration:underline;text-underline-offset:4px;font-size:15px;font-weight:700;width:auto}
+.sh-foot{gap:4px 18px}
+.jd-mine{margin:10px 0;font-size:17px}.jd-mine span{color:#596071}
+.sh-jdend{padding:12px 16px!important;border-radius:14px;background:#EEF3F8;border:0!important;box-shadow:none!important}.sh-jdend p{margin:0;display:flex;gap:12px;flex-wrap:wrap;font-size:15px}.sh-jdend span{color:#596071;font-weight:700}
+body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>.guide,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>.gd-mu,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>.gd-link,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>#ac-todo,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>.ac-end,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>#jd-recap-open,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>.cmp-field,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>.bar-note,body[data-step="3"].ui-d2:not(.teach):not(.demo) .panel>#why-3{display:none!important}
+.d2-rv-wait>.sh-judge,.d2-rv-wait>.sh-fx,.d2-rv-wait>.sh-fold,.d2-rv-wait>.sh-mine{display:none!important}
+.sh-judge{margin:24px 0 0}.sh-judge h3,.sh-fx h3{margin:0 0 8px;font-size:19px}
+.sh-judge ul{list-style:none;margin:0;padding:0}.sh-judge li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #E3E6EC;animation:shIn .35s ease-out backwards}
+.sh-judge li>i{flex:0 0 24px;height:24px;border-radius:50%;background:#3E8580;color:#fff;font:900 14px/24px inherit;font-family:inherit;text-align:center;font-style:normal}.sh-judge li.no>i{background:#B0583A}
+.sh-judge li>div{flex:1;display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between}.sh-judge b{font-size:16px}.sh-judge span{font-size:15px;font-weight:700;color:#596071}.sh-judge li p{flex:1 1 100%;margin:4px 0 0;font-size:15px;line-height:1.5}
+.sh-jn{margin:10px 0 0;font-weight:700}
+.sh-fx{margin:24px 0 0;padding:16px;border-radius:18px;background:#EEF3F8}.sh-fx p{margin:0 0 12px;font-size:16px;line-height:1.55}
+h3.sh-mine{margin:26px 0 6px;font-size:19px}
+.sh-fold{margin:18px 0 0;border-top:1px solid #E3E6EC}.sh-fold summary{cursor:pointer;padding:14px 0;font-size:15px;font-weight:700;color:#596071}
+body.ui-d2:not(.teach) #ru>.gd-mu,body[data-step="4"].ui-d2:not(.teach) #ru~*{ }
+body[data-step="4"].ui-d2:not(.teach) #main #scene-meet{display:none!important}
+.sh-flip{appearance:none;border:1.5px solid #161B2E;border-radius:999px;background:#fff;color:#161B2E;font:inherit;font-size:14px;font-weight:800;min-height:40px;padding:0 14px;cursor:pointer}
+.nb-pager{overflow-y:hidden;transition:height .25s ease-out}@media (prefers-reduced-motion:reduce){.nb-pager{transition:none}}
+
+/* b-d12 규칙 만들기 */
+.ru-town{position:relative;overflow:hidden;border-radius:18px;background:#1E2C55;aspect-ratio:16/9}
+.ru-town.public{aspect-ratio:16/9}
+.ru-town i{position:absolute;inset:0;background:center/cover no-repeat}.ru-town i.hi{transition:opacity .45s ease-out}
+.ru-town.public i{background-position:50% 62%}
+.ru-cap{position:absolute;left:12px;top:12px;padding:6px 13px;border-radius:999px;background:#161B2E;color:#fff;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.ru-types{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:14px 0 0}
+.ru-types button{appearance:none;font:inherit;font-weight:800;font-size:15px;min-height:46px;border-radius:12px;border:1.5px solid #D5DAE2;background:#fff;color:#161B2E;cursor:pointer;word-break:keep-all}
+.ru-types button[aria-pressed=true]{background:#161B2E;border-color:#161B2E;color:#fff}
+.ru-dial{margin:14px 0 6px;min-height:104px}
+.ru-say{margin:0 0 6px;font-size:16px;font-weight:700;display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
+.ru-v{font-size:44px;font-weight:900;line-height:1;min-width:1.3em;text-align:center;font-variant-numeric:tabular-nums;color:#3A679F}
+.ru-non{margin:26px 0;text-align:center;font-size:16px;font-weight:700}
+.ru-row{display:grid;grid-template-columns:48px 1fr 48px;gap:12px;align-items:center}
+.ru-pm{appearance:none;width:48px;height:48px;border-radius:50%;border:1.5px solid #161B2E;background:#fff;color:#161B2E;font-size:24px;font-weight:800;line-height:1;cursor:pointer}
+.ru-row input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;padding:0;border:0;cursor:pointer}
+.ru-row input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(to right,#3A679F var(--p,0%),#DDE3EB var(--p,0%))}
+.ru-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid #161B2E;box-shadow:0 3px 0 #161B2E}
+.ru-row input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:#DDE3EB}.ru-row input[type=range]::-moz-range-progress{height:12px;border-radius:99px;background:#3A679F}
+.ru-row input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #161B2E}
+.ru-g{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;font-size:15px;font-weight:700;margin:8px 0}
+.ru-g .tr{position:relative;height:12px;border-radius:99px;background:#E6EAF0}.ru-g .tr b{display:block;height:100%;border-radius:99px;background:#3E8580;transition:width .35s ease-out}
+.ru-g .tr i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#161B2E}
+.ru-g em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+.ru-tick,.ru-note{margin:6px 0 0;font-size:14px;color:#596071;line-height:1.5}
+.ru-best{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#EEF3F8;font-size:15px;font-weight:700}
+.ru-team{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 0 12px;font-size:15px;font-weight:700}
+.ru-team span{grid-column:1/-1}.ru-team button{appearance:none;width:100%;padding:0;height:40px;border-radius:10px;border:1.5px solid #D5DAE2;background:#fff;font:inherit;font-weight:800;color:#161B2E;cursor:pointer}
+.ru-team button[aria-pressed=true]{background:#161B2E;color:#fff;border-color:#161B2E}
+.ru-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;width:100%;grid-column:1/-1;align-content:start}
+.ru-v1{appearance:none;border:2px solid #D5DAE2;border-radius:20px;background:#fff;padding:0;overflow:hidden;text-align:left;font-family:inherit;color:#161B2E;cursor:pointer}
+.ru-v1:not(:disabled):hover{border-color:#161B2E}.ru-v1:disabled{cursor:default;opacity:1}
+.ru-v1 .ru-town{border-radius:0}.ru-v1 .ru-cap{font-size:20px}
+.ru-l{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:12px 16px 14px}.ru-l b{font-size:18px;color:#596071}.ru-l strong{font-size:24px;font-weight:900}.ru-l em{font-style:normal;margin-left:auto;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.ru-none{grid-column:1/-1;font-size:24px;font-weight:700;text-align:center;padding:60px 0}
+
+.ru-grid.n1{grid-template-columns:minmax(0,760px)}.ru-grid.n2,.ru-grid.n4{grid-template-columns:repeat(2,1fr)}.ru-grid.n3,.ru-grid.n5,.ru-grid.n6{grid-template-columns:repeat(3,1fr)}.ru-grid.n7,.ru-grid.n8{grid-template-columns:repeat(4,1fr)}
+.ru-grid .ru-town{aspect-ratio:auto;height:clamp(110px,calc((100vh - 450px)/2),340px)}.ru-grid.n1 .ru-town,.ru-grid.n2 .ru-town,.ru-grid.n3 .ru-town{height:clamp(180px,calc(100vh - 420px),460px)}
+.ru-grid .ru-v1{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.ru-grid .ru-l{white-space:nowrap}.ru-grid.n7 .ru-l,.ru-grid.n8 .ru-l{padding:10px 12px 12px;gap:8px}.ru-grid.n7 .ru-l b,.ru-grid.n8 .ru-l b{font-size:15px}.ru-grid.n7 .ru-l strong,.ru-grid.n8 .ru-l strong{font-size:19px}.ru-grid.n7 .ru-l em,.ru-grid.n8 .ru-l em{font-size:14px}
+body.demo .ru-grid.n7 .ru-town,body.demo .ru-grid.n8 .ru-town{height:clamp(110px,calc((100vh - 520px)/2),300px)}
+.ru-fs{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:3px;padding:5px 9px;border-radius:999px;background:rgba(22,27,46,.82);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box}.ru-fs[hidden]{display:none}
+.ru-fs b{flex:0 1 auto;width:20px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M1 1.5 5.5 5C8 1.5 14 .3 19 6 14 11.7 8 10.5 5.5 7L1 10.5 2.6 6z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.2;transition:opacity .3s}.ru-fs b.on{opacity:1}
+.ru-grid .ru-cap{font-size:24px}
+@media (prefers-reduced-motion:reduce){.ru-town i.hi,.ru-g .tr b{transition:none}}
+
+/* b-d12 흥정 */
+.deal{background:#EEEFF3!important;overflow:hidden}
+.dl-board{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;max-width:560px;margin:0 auto}
+.dl-side{padding:18px 20px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:12px;color:#161B2E}
+.deal .dl-side.r{transform:rotate(180deg);background:#DCE9F4!important}.deal .dl-side.f{background:#E3E4E8!important}
+.dl-side h3{margin:0;font-size:20px;font-weight:900}
+.dl-row{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:end}
+.dl-st>span,.dl-me>span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.dl-st>div{display:flex;align-items:center;gap:8px}.dl-st b{min-width:58px;text-align:center;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
+.dl-st button{appearance:none;width:48px;height:48px;border-radius:50%;border:2px solid #161B2E;background:#fff;color:#161B2E;font-size:24px;font-weight:800;line-height:1;cursor:pointer}
+.dl-me{text-align:right}.dl-pt{display:block;font-size:34px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.dl-pt.up{color:#1F7A55}.dl-me small{font-size:14px;font-weight:700;color:#4A5160}
+.dl-ok{appearance:none;min-height:54px;border-radius:16px;border:2px solid #161B2E;background:#fff;color:#161B2E;font:inherit;font-size:18px;font-weight:800;cursor:pointer}.dl-ok[aria-pressed=true]{background:#161B2E;color:#fff}
+.dl-mid{position:relative}.dl-mid .ru-town{border-radius:0;aspect-ratio:auto;height:clamp(120px,21vh,190px)}.dl-mid .ru-cap{top:auto;bottom:10px}
+.dl-rule{margin:-8px 0 0;font-size:15px;font-weight:700;line-height:1.4}
+.dl-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#161B2E;color:#fff;font-size:22px;cursor:pointer}
+.dl-end{position:absolute;inset:0;z-index:3;background:#fff;color:#161B2E;padding:28px 22px;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:560px;margin:0 auto;animation:dlIn .3s ease-out}
+.dl-end p{margin:0;font-size:17px;line-height:1.6}.dl-end h2{margin:6px 0 0;font-size:26px}.dl-end h3{margin:0 0 8px;font-size:20px}
+.dl-hs{font-size:46px!important;font-weight:900;line-height:1.1!important}.dl-sum{font-weight:800}.dl-sm{color:#596071;font-size:15px!important}
+.dl-q{margin-top:10px;padding:16px;border-radius:18px;background:#EEF3F8}.dl-yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dl-yn button{appearance:none;min-height:52px;border-radius:14px;border:2px solid #161B2E;background:#fff;color:#161B2E;font:inherit;font-weight:800;font-size:17px;cursor:pointer}.dl-yn button[aria-pressed=true]{background:#161B2E;color:#fff}
+.dl-a{margin-top:12px!important}.dl-more{display:grid;gap:8px}.dl-more[hidden],.dl-a[hidden]{display:none}
+.dl-end .primary,.dl-end .ghost{min-height:56px;border-radius:16px;font-size:17px;font-weight:800;width:100%}.dl-end .primary{background:#161B2E;border-color:#161B2E;color:#fff}
+@keyframes dlIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dl-end{animation:none}}
+.dl-mid .ru-fs{display:none}
+
+/* b-d12 교사 설계 → 결과 */
+.tw{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid #E3E6EC}.tw h3{margin:0 0 10px}
+.tw-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw-2 figure{margin:0;min-width:0}.tw-2 figcaption{margin-top:6px;font-size:14px;font-weight:700;color:#161B2E;word-break:keep-all}
+.tw .ru-town{border-radius:12px;aspect-ratio:4/3}.tw .ru-cap{left:8px;top:8px;font-size:14px;padding:4px 10px}.tw small{font-size:14px;color:#5A6072;line-height:1.45;display:block}
+.tw-rep{margin:14px 0 18px}.tw-rep .ru-town{border-radius:10px;aspect-ratio:21/9;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tw-rep .tw-2{margin:8px 0 10px}
+.tw-tb th:first-child{width:22%;text-align:left}.tw-tb td{width:39%;vertical-align:top}
+.ps-ck li.tip:before{content:"+";color:#596071}
+body.tp-on.demo #lbd-fab.lbd-fab{left:14px;bottom:3px;min-height:32px;padding:0 14px;font-size:14px;background:#fff;color:#161B2E;border:1.5px solid #161B2E;box-shadow:none}
+
 </style>
 
 <div class="wrap">
@@ -4825,7 +4966,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     else if (!G.round2) { go = ["필기본 열기", ["t-next"]]; say = say || "이제 이름을 알았지? 첫 판으로 돌아간다면 무엇을 고를래?"; }
     else if (ing) { go = ["마감하고 두 판 비교하기", ["t-g-close2"]]; say = say || "이름을 떠올리면서, 이번에도 각자 몰래 골라."; }
     else { go = ["다시 고르기 열기", ["t-g-start2"]]; say = say || "이름을 알고 나서도 같은 걸 고를까? 한 번 더 골라 보자."; }
-    if (T.open === 5) { say = "오늘 한 걸 넘겨 보고, 마지막 칸을 채워 봐."; go = null; }
+    if (T.open === 5) { say = "오늘 한 걸 넘겨 봐. 저장하면 끝이야."; go = null; }
     return { body: body, say: say, go: go, alt: null };
   }
   /* 1분 체험: 교사 단추와 체험용 폰 */
@@ -5223,6 +5364,385 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   function set() { return SETS[setKey]; }
   /* ================= 물빛동 (2안) ================= */
   /* All game numbers live here, copied from teams/콘텐츠/2안/게임수치_v1.json (v1.1). Change numbers here only. */
+  /* ================= b-d12 (12-22 은수): 활동 뒤에 적고 누르는 일 줄이기 =================
+     ① 사건 판정: 카드를 끌어서 한 번에(방향 = 같은/다른, 거리 = 확신) ② 필기본: 완성본 먼저, 더 해 보기는 작은 칸 */
+  var SH_Z = [["n", "s"], ["n", "h"], ["n", "g"], ["y", "g"], ["y", "h"], ["y", "s"]], SH_S = { s: "확실해", h: "반반", g: "찍었어" }, SH_K = { y: "같은 종류", n: "다른 종류" };
+  function shSolo() { return CLS.role !== "student"; }
+  function shPut(c, k, s, after) {
+    state.jd = state.jd || {}; state.jdc = state.jdc || {}; if (state.jd[c.id]) { return; }
+    state.jd[c.id] = k; state.jdc[c.id] = s; save(); clsPush(); after();
+  }
+  /* 끌 카드 하나 + 아래 여섯 자리. 자리를 눌러도 같은 답이 들어감(끌기가 어려운 학생) */
+  function shTrack(card, c, after) {
+    var zs = SH_Z.map(function (z) {
+      return el("button", { type: "button", class: "sh-z " + z[0], id: "jdz-" + z[0] + "-" + z[1], "aria-label": SH_K[z[0]] + ", " + SH_S[z[1]], onclick: function () { fly(z[0], z[1]); } }, [el("i"), el("span", { text: SH_S[z[1]] })]);
+    });
+    var badge = el("span", { class: "sh-badge", "aria-hidden": "true" }); card.appendChild(badge); card.classList.add("sh-card");
+    var x0 = null, y0 = 0, dx = 0, done = false;
+    function zone(d) { var r = Math.abs(d) / Math.max(240, card.offsetWidth); if (r < 0.09) { return null; } return [d > 0 ? "y" : "n", r < 0.24 ? "g" : r < 0.42 ? "h" : "s"]; }
+    function show(z) {
+      zs.forEach(function (b, i) { b.classList.toggle("on", !!z && SH_Z[i][0] === z[0] && SH_Z[i][1] === z[1]); });
+      badge.textContent = z ? SH_K[z[0]] + " · " + SH_S[z[1]] : ""; badge.className = "sh-badge" + (z ? " on " + z[0] : "");
+    }
+    function fly(k, s) {
+      if (done) { return; } done = true; show([k, s]);
+      card.style.transition = uiaReduce() ? "none" : "transform .26s ease-in, opacity .26s"; card.style.transform = "translateX(" + (k === "y" ? 115 : -115) + "%) rotate(" + (k === "y" ? 7 : -7) + "deg)"; card.style.opacity = "0";
+      window.setTimeout(function () { shPut(c, k, s, after); }, uiaReduce() ? 0 : 230);
+    }
+    function back() { x0 = null; dx = 0; card.classList.remove("drag"); card.style.transform = ""; show(null); }
+    card.addEventListener("pointerdown", function (e) { if (done || (e.button != null && e.button > 0)) { return; } x0 = e.clientX; y0 = e.clientY; dx = 0; card.style.transition = "none"; card.classList.add("drag"); try { card.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ } });
+    card.addEventListener("pointermove", function (e) { if (x0 == null || done) { return; } dx = e.clientX - x0; card.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 28) + "deg)"; show(zone(dx)); });
+    card.addEventListener("pointerup", function () { if (x0 == null || done) { return; } var z = zone(dx); card.classList.remove("drag"); if (!z) { card.style.transition = "transform .2s"; back(); return; } x0 = null; fly(z[0], z[1]); });
+    card.addEventListener("pointercancel", function () { if (!done) { card.style.transition = "transform .2s"; back(); } });
+    return el("div", { class: "sh-track", id: "sh-track" }, [
+      el("div", { class: "sh-ends", "aria-hidden": "true" }, [el("b", { text: "← 다른 종류" }), el("b", { text: "같은 종류 →" })]),
+      el("div", { class: "sh-zs", role: "group", "aria-label": "같은 종류인지, 얼마나 확실한지" }, zs),
+      el("p", { class: "sh-how", text: "카드를 끌어다 놔. 멀리 끌수록 ‘확실해’야." })]);
+  }
+  /* 방금 판정한 카드: 다음 카드 위에 한 줄로 */
+  function shStrip(c, i) {
+    var k = jdCount(c), mine = state.jd[c.id];
+    return el("div", { class: "sh-strip", id: "sh-strip" }, [
+      el("p", { class: "sh-st1" }, [el("b", { text: "사건 " + (i + 1) }), el("span", { text: "나는 " + SH_K[mine] }), el("em", { text: "주민들 같은 " + k.y + " · 다른 " + k.n })]),
+      el("p", { class: "sh-st2", text: c.r })]);
+  }
+  /* 그은 말 꼬리표: 넣기면 '같은 데', 빼기면 '다른 데'로 먼저 붙고, 꼬리표를 누르면 바뀜 */
+  function shMark(c, p, box, s, e) {
+    var t = s2Tags(c.id).filter(function (x) { return x.e < s || x.s > e; });
+    t.push({ s: s, e: e, k: state.picks[c.id] ? "same" : "diff" });
+    state.rk2[c.id] = t; s2Sync(c.id); s2Paint(p, c.id); s2List(box, c, p); try { gdRefresh(); } catch (er) { /* ignore */ }
+  }
+  function shTurn(c, p, box, x) {
+    var o = ["same", "diff", "idk"]; x.k = o[(o.indexOf(x.k) + 1) % 3];
+    s2Sync(c.id); s2Paint(p, c.id); s2List(box, c, p); try { gdRefresh(); } catch (er) { /* ignore */ }
+  }
+  /* 필기본: 제목 → 완성본 → PDF → 더 해 보기(작은 칸) → 정리 */
+  function shOver(id, title, node, onClose) {
+    var S = lbdSheet(id, title, "더 해 보기"); S.sh.appendChild(node);
+    if (onClose) { S.back.querySelector(".lbd-x").addEventListener("click", onClose); } return S;
+  }
+  function shNote() {
+    if (state.step !== 5 || CLS.role === "teacher") { return; }
+    var panel = document.querySelector("#main section.panel"); if (!panel || panel.querySelector("#sh-more")) { return; }
+    var nb = panel.querySelector("#nb"), sheet = panel.querySelector("#sheet"), bar = panel.querySelector(".bar.static"), wipe = panel.querySelector(".wipe-row"), tog = panel.querySelector("#nb-print-toggle");
+    var nameF = panel.querySelector("#student-input"); nameF = nameF && (nameF.closest(".field") || nameF.parentNode);
+    var saveRow = panel.querySelector(".save-row"), re = panel.querySelector("#restart"); if (!sheet || !saveRow) { return; }
+    var tiles = [];
+    function tile(id, img, t, d, done, go) { tiles.push(el("button", { type: "button", class: "sh-tile" + (done ? " done" : ""), id: id, onclick: go }, [(function () { var i = el("i", { class: "sh-pic", "aria-hidden": "true" }); i.style.backgroundImage = "url(" + img + ")"; return i; })(), el("b", { text: t }), el("span", { text: done ? "했어 · 다시 하기" : d })])); }
+    if (typeof dealOn === "function" && dealOn()) { tile("sh-deal", "img/river_clean.jpg", "짝이랑 흥정하기", "둘이서 · 3분", !!(state.deal && state.deal.done), dealOpen); }
+    var fx = panel.querySelector("#fx-note"); if (fx) { fx.hidden = true; } if (fx && !(state.fx && state.fx.done)) { tile("sh-fx", "img/lbd/ws.webp", "한 문장만 고치기", "닮은꼴 · 2분", !!(state.fx && state.fx.done), function () { document.getElementById("fx-open").click(); }); }
+    var ln = panel.querySelector("#lbd-note"); if (ln) {
+      ln.hidden = true;
+      if (panel.querySelector("#lbd-c-lab-open")) { tile("sh-lab", "img/lbd/lab.webp", "숫자 바꿔 보기", "실험실 · 3분", !!lbdSt().lab.done, function () { document.getElementById("lbd-c-lab-open").click(); }); }
+      if (panel.querySelector("#lbd-c-ws-open")) { tile("sh-ws", "img/lbd/ws.webp", "내 사연 만들기", "직접 짓기 · 4분", !!lbdSt().ws.done, function () { document.getElementById("lbd-c-ws-open").click(); }); }
+    }
+    var pov = panel.querySelector("#d2-pov"); if (pov) {
+      pov.hidden = true;
+      if (!(typeof dealOn === "function" && dealOn())) { tile("sh-pov", (D2HM[setKey] || {}).img || "img/lbd/ws.webp", "다른 사람이 되어 말하기", "세 마디 · 3분", (state.pov || []).filter(function (x) { return (x || "").trim().length >= 4; }).length === 3, function () { pov.hidden = false; var S = shOver("sh-povs", "다른 사람이 되어 말하기", pov); pov.querySelector("#d2-pov-go").addEventListener("click", function () { S.back.remove(); }); }); }
+    }
+    var pc = document.getElementById("pc-box"); if (pc) { pc.hidden = true; var pi = pc.querySelector("#pc-in"); if (pi && !pi.value && (state.mine || "").trim()) { pi.value = clip(state.mine.trim(), 40); pi.dispatchEvent(new Event("input")); } tile("sh-pc", "img/d2/mu128.png", "카드에 한 줄 붙이기", (state.mine || "").trim() ? "아까 쓴 말로 · 바로" : "한 줄 · 1분", !!state.cd, function () { pc.hidden = false; var S = shOver("sh-pcs", "카드에 한 줄 붙이기", pc); pc.querySelector("#pc-put").addEventListener("click", function () { S.back.remove(); render(); }); }); }
+    var h = panel.querySelector("h2"); h.textContent = "오늘 필기본, 다 됐어";
+    var g = panel.querySelector(".guide"); if (g) { g.remove(); } var ld = panel.querySelector(":scope > p.lead"); if (ld) { ld.remove(); }
+    panel.insertBefore(el("p", { class: "sh-lead", text: "네가 고르고 그은 게 여기 다 들어 있어. PDF로 저장하면 A4로 나와." }), h.nextSibling);
+    Array.prototype.forEach.call(document.querySelectorAll("#main .gd-mu"), function (x) { x.hidden = true; x.style.display = "none"; });
+    var nm = nameF ? el("details", { class: "sh-name" }, [el("summary", { text: state.student && state.student.trim() ? "이름 · " + state.student.trim() : "이름 넣기 (안 넣어도 돼)" }), nameF]) : null;
+    var keep = el("div", { class: "sh-save", id: "sh-save" }, [saveRow, nm]);
+    var after = nb || sheet; after.parentNode.insertBefore(keep, after);
+    var more = el("section", { class: "sh-more", id: "sh-more" }, tiles.length ? [el("h3", { text: "하나만 더 해 볼래?" }), el("p", { class: "sh-md", text: "안 해도 돼. 하면 필기본에 같이 들어가." }), el("div", { class: "sh-tiles" }, tiles)] : []);
+    after.parentNode.insertBefore(more, after.nextSibling);
+    var foot = el("div", { class: "sh-foot" }, [tog, re, wipe]); panel.appendChild(foot); if (tog) { tog.textContent = "인쇄 모양 보기"; panel.insertBefore(sheet, foot); }
+    if (bar) { bar.remove(); }
+    if (typeof layoutRef === "function") { window.setTimeout(layoutRef, 0); }
+  }
+  /* 끝난 사건 판은 이름 지을 때 한 줄로 접음 */
+  function shJdEnd() { return jdDone() && (CLS.role === "student" ? !!(CLS.T && CLS.T.jd && CLS.T.jd.done) : !!state.jdEnd); }
+  function shJdSum(box) {
+    var L = jdCards(), y = L.filter(function (c) { return state.jd[c.id] === "y"; }).length;
+    box.className = "jd-box sh-jdend"; box.appendChild(el("p", { id: "sh-jdend" }, [el("b", { text: "사건 " + L.length + "장 판정 끝" }), el("span", { text: "같은 종류 " + y + " · 다른 종류 " + (L.length - y) })]));
+  }
+  /* 3단계(진짜 이름): 공개 → 내 판정 되짚기 → 한 문장 고치기 → 하나 찾기. 나머지는 접어 둠 */
+  function shJudge() {
+    var L = jdCards().filter(function (c) { return state.jd && state.jd[c.id]; }), W = JD_WHY[setKey] || {}; if (!jdOn() || !L.length) { return null; }
+    var hit = 0, rows = L.map(function (c, i) {
+      var ok = (state.jd[c.id] === "y") === !!c.g; if (ok) { hit += 1; }
+      var r = el("li", { class: ok ? "ok" : "no" }, [el("i", { "aria-hidden": "true", text: ok ? "✓" : "!" }), el("div", null, [el("b", { text: c.s }), el("span", { text: ok ? (c.g ? "같은 종류" : "다른 종류") : "나는 " + (c.g ? "다른 종류" : "같은 종류") + " · 답은 " + (c.g ? "같은 종류" : "다른 종류") }), ok ? null : el("p", { text: W[c.id] || c.r })])]);
+      r.style.animationDelay = (0.18 * i) + "s"; return r;
+    });
+    return el("section", { class: "sh-judge", id: "sh-judge" }, [el("h3", { text: "아까 판정한 사건, 이제 보면" }), el("ul", null, rows), hit === L.length ? el("p", { class: "sh-jn", text: "넷 다 속을 보고 골랐어." }) : null]);
+  }
+  function shThree() {
+    if (state.step !== 3 || CLS.role === "teacher" || CLS.demo) { return; }
+    var panel = document.querySelector("#main section.panel"), mine = document.getElementById("mine-input"); if (!panel || !mine || !panel.contains(mine)) { return; }
+    var fold = panel.querySelector("#sh-fold"), bar = panel.querySelector(":scope > .bar");
+    if (!fold) {
+      var J = shJudge(), mf = mine.closest(".field") || mine.parentNode, h3 = mf.previousElementSibling;
+      mine.placeholder = "예) 누가 무엇을 해서, 누구에게 어떤 일이 생겼는지"; mf.classList.add("sh-mine"); if (h3 && h3.tagName === "H3") { h3.classList.add("sh-mine"); h3.textContent = "우리 주변에서 하나만 찾아 줘"; }
+      mine.setAttribute("rows", "2");
+      if (J) { panel.insertBefore(J, h3 || mf); }
+      if (fxOn()) {
+        var F = FX[setKey], d = state.fx && state.fx.done, o = d ? F.opts[state.fx.pick] : null, fxk = [el("h3", { text: d ? "네가 고친 이야기" : "한 문장만 고쳐 봐" })];
+        if (d && o) { var ft = el("p", { class: "fx-nt" }); fxText(ft, fxSegs(F, o)); fxk.push(ft); } else { fxk.push(el("p", { text: F.who + " 이야기는 닮았지만 다른 종류야. 문장 하나를 바꿔서 같은 종류로 만들어 봐." })); }
+        fxk.push(el("button", { type: "button", class: d ? "ghost" : "primary", id: "sh-fx3", text: d ? "다시 고쳐 보기" : "고치러 가기", onclick: fxOpen }));
+        panel.insertBefore(el("section", { class: "sh-fx" + (d ? " done" : ""), id: "sh-fxc" }, fxk), h3 || mf);
+      }
+      fold = el("details", { class: "sh-fold", id: "sh-fold" }, [el("summary", { text: "더 읽어 보기 · 교과서 뜻, 내 묶음, 끝 이야기" })]);
+      panel.insertBefore(fold, bar);
+    }
+    Array.prototype.slice.call(panel.children).forEach(function (n) {
+      if (n === fold || n === bar || n.matches("h2, .plates, .gd-def, .two-defs, .sh-mine, .sh-judge, .sh-fx, .guide, .gd-mu, .gd-link, .gd-path, #ac-todo, .ac-end, #jd-recap-open, .cmp-field, .bar-note, #why-3") || n.querySelector(".two-defs")) { return; }
+      fold.appendChild(n);
+    });
+  }
+  /* 읽어 보니 바꿀래: 첫 느낌과 읽은 뒤의 생각을 견줌 */
+  function shFlip(cid) {
+    var inn = !!state.picks[cid], b = document.getElementById((inn ? "out-" : "pick-") + cid); delete s2Back[cid];
+    state.flip = state.flip || {}; state.flip[cid] = state.flip[cid] ? 0 : 1; save(); if (b) { b.click(); } d2Deck();
+    if (state.flip[cid]) { d2Toast("첫 느낌에서 바뀌었네. 바뀐 까닭을 그어 봐"); }
+  }
+  /* ================= b-d12 (12-22): 우리 모둠이 규칙 만들기 =================
+     대책 투표 대신 규칙과 숫자를 직접 정함. 옆 마을 그림은 첫 판에서 우리 반이 고른 숫자로 다시 계산한 것(진짜 결과는 두 번째 판).
+     state.g.rule = { t: fine|cap|none|tax|again, v: 숫자 }, 교사가 고른 규칙은 T.g.rule */
+  var RU_T = { fine: [0, 10], cap: [1, 5], tax: [0, 10] };
+  function ruOn(k) { return D2 && (k === "social" || k === "public"); }
+  function ruClean(x) {
+    if (!x || typeof x !== "object" || !/^(fine|cap|none|tax|again)$/.test(String(x.t))) { return null; }
+    var R = RU_T[x.t]; return { t: x.t, v: R ? Math.max(R[0], Math.min(R[1], Math.round(Number(x.v)) || 0)) : 0 };
+  }
+  function ruKey(r) { return r.t + ":" + r.v; }
+  function ruLab(r) { return r.t === "fine" ? "세금 " + r.v + "점" : r.t === "cap" ? "생산 " + r.v + "개까지" : r.t === "tax" ? "세금 " + r.v + "개씩" : r.t === "again" ? "다시 모금" : "그대로"; }
+  function ruBest(fine) { var P = GAME.social.profit, b = 1; for (var q = 2; q <= 5; q += 1) { if (P[q] - fine * q > P[b] - fine * b) { b = q; } } return b; }
+  function ruQ(q, r) { return r.t === "fine" ? Math.min(q, ruBest(r.v)) : r.t === "cap" ? Math.min(q, r.v) : q; }
+  /* 첫 판 결과(res1)에 규칙 하나를 넣어 다시 계산 */
+  function ruSim(k, r1, r) {
+    var G = GAME[k];
+    if (k === "social") {
+      var q0 = r1.qs && r1.qs.length ? r1.qs : [3], qs = q0.map(function (q) { return ruQ(q, r); }), avg = avgOf(qs), fish = Math.round(G.fishStart - G.harm * avg), f = r.t === "fine" ? r.v : 0;
+      var pay = qs.reduce(function (a, q) { return a + G.profit[q] - f * q; }, 0), fund = qs.reduce(function (a, q) { return a + f * q; }, 0);
+      return { k: k, avg: r1d(avg), fish: fish, clean: ruMurk(fish), me: Math.round(pay / qs.length), fund: fund, total: Math.round(pay + fund + (r1.nr || 0) * Math.round(fish / 5)) };
+    }
+    var n = r1.n || 24, thr = Math.ceil(G.cut * G.coins * n), sum = r.t === "tax" ? r.v * n : r1.sum, lit = sum >= thr;
+    return { k: k, sum: sum, thr: thr, lit: lit, clean: lit ? 1 : 0, left: r.t === "tax" ? G.coins - r.v : null, total: G.coins * n - sum + (lit ? G.prize * n : 0) };
+  }
+  /* 물고기 수 → 강이 맑은 정도. 중간이 다 파랗게 보이지 않게 아래쪽을 더 흐리게 */
+  function ruMurk(fish) { return Math.pow(Math.max(0, Math.min(1, (fish - 20) / 64)), 1.9); }
+  /* 살아 있는 마을 그림: 맑은 강/흐린 강, 켜진 등대/꺼진 등대를 겹쳐 비율만큼 보여 줌 */
+  function ruTown(k, cls) {
+    var a = k === "social" ? ["img/river_dirty.jpg", "img/river_clean.jpg"] : ["img/lighthouse_off.jpg", "img/lighthouse_on.jpg"];
+    var lo = el("i"), hi = el("i", { class: "hi" }), cap = el("span", { class: "ru-cap" }), fs = k === "social" ? el("span", { class: "ru-fs", "aria-hidden": "true" }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function () { return el("b"); })) : null, t = el("div", { class: "ru-town " + (cls || "") + " " + k }, [lo, hi, fs, cap]);
+    lo.style.backgroundImage = "url(" + a[0] + ")"; hi.style.backgroundImage = "url(" + a[1] + ")";
+    t.ruSet = function (s, txt) { hi.style.opacity = String(s.clean); if (fs) { fs.hidden = s.fish == null; Array.prototype.forEach.call(fs.children, function (b, i) { b.className = i < Math.round((s.fish || 0) / 10) ? "on" : ""; }); } cap.textContent = txt != null ? txt : k === "social" ? "물고기 " + s.fish + "마리" : s.lit ? "등대 켜짐" : "등대 꺼짐"; };
+    return t;
+  }
+  /* 지금 쓰는 규칙의 숫자를 게임에 넣음 (planSync 뒤에 부름) */
+  function ruOf(k) {
+    if (CLS.role) { var T = classT(); return T && T.set === k && T.g && T.g.pol && T.g.rule && T.g.rule.t === T.g.pol ? T.g.rule : null; }
+    var st = k === setKey && state ? state : null, g = st && st.g; return g && g.pol && g.rule && g.rule.t === g.pol ? g.rule : null;
+  }
+  function ruNums() {
+    var S = GAME.social, P = GAME["public"]; S.cap = 2;
+    ["social", "public"].forEach(function (k) {
+      var r = ruClean(ruOf(k)); if (!r) { return; }
+      if (r.t === "fine") { S.fine = r.v; S.pols[0][2] = "하나 만들 때마다 공장 점수 −" + r.v; }
+      if (r.t === "cap") { S.cap = r.v; }
+      if (r.t === "tax") { P.tax = r.v; P.pols[0][2] = "모두에게 세금 " + r.v + "개씩 걷어 등대에 씀"; }
+    });
+    S.pols[1][2] = "생산은 " + S.cap + "개까지만";
+  }
+  function ruFix(st, k, r2) {   // 결과 사연 속 숫자를 정한 규칙에 맞춤
+    if (!st || !r2 || !ruOn(k)) { return st; }
+    var G = GAME[k], t = st.text;
+    if (k === "social") {
+      t = t.replace("6점씩", G.fine + "점씩").replace("2까지만", G.cap + "개까지만");
+      if (r2.pol === "cap") { t = t.replace(/세금이 붙었는데도 평균 생산이 ([\d.]+), 크게 안 줄었어\. 바뀐 표로 처음 셈해 보는 판이었으니까\./, "생산을 " + G.cap + "개까지로 막았는데도 평균 생산이 $1, 크게 안 줄었어. 원래 그만큼 만들던 공장이 많았으니까."); }
+    } else {
+      t = t.replace(/동전 7개/g, "동전 " + G.tax + "개").replace(/나도 7개를/g, "나도 " + G.tax + "개를");
+      if (r2.pol === "tax" && !r2.lit) { t = "두 번째 판에도 등대는 꺼졌어. 모두에게서 세금 " + G.tax + "개씩 걷어 " + r2.sum + "개가 됐는데, 필요한 건 " + r2.thr + "개였어.\n\n모두 똑같이 냈는데도 바다는 캄캄했어. 낸 동전은 돌아오지 않아. 세금을 얼마로 정해야 켜졌을까?"; }
+    }
+    st.text = t; return st;
+  }
+  /* 필기본: 내가 돌려 본 규칙 */
+  function ruNote(push) {
+    var g = state.g || {}, r = ruClean(g.rule), n = Object.keys(g.ruN || {}).length; if (!ruOn(setKey) || !r || !n) { return; }
+    var rows = [["내가 만든 규칙", ruLab(r) + (n > 1 ? " (" + n + "가지를 돌려 보고 골랐어)" : "")]];
+    if (n > 1 && g.ruBest) { rows.push(["돌려 본 것 가운데 점수가 가장 큰 규칙", ruLab(g.ruBest.r) + " · 반 전체 " + g.ruBest.s + "점" + (g.ruBest.lit == null ? "" : g.ruBest.lit ? " · 등대 켜짐" : " · 등대 꺼짐")]); }
+    push(el("h4", { class: "nt-h" }, [el("span", { class: "nt-h-in", text: "내가 만들어 본 규칙" })]), true); push(el("div", { class: "nt-me" }, [bubble(rows)]));
+  }
+  /* 학생: 규칙 만들기 화면 */
+  function ruPanel(r1) {
+    var k = setKey, G = GAME[k], fac = k === "social", cls = CLS.role === "student";
+    state.g = state.g || {};
+    var plan = planOf(k) || {};
+    var first = !ruClean(state.g.rule), R = ruClean(state.g.rule) || (fac ? { t: "fine", v: plan.fine || 6 } : { t: "tax", v: 1 });
+    state.g.ruBest = state.g.ruBest || null;
+    var town = ruTown(k, "big"), base = ruSim(k, r1, fac ? { t: "none", v: 0 } : { t: "again", v: 0 });
+    var dial = el("div", { class: "ru-dial" }), nums = el("div", { class: "ru-nums", "aria-live": "polite" }), best = el("p", { class: "ru-best" });
+    var types = fac ? [["fine", "세금"], ["cap", "생산 제한"], ["none", "그대로 두기"]] : [["tax", "세금 걷기"], ["again", "다시 모금"]];
+    var tb = el("div", { class: "ru-types", role: "group", "aria-label": "규칙 종류" }, types.map(function (x) { return el("button", { type: "button", id: "ru-t-" + x[0], text: x[1], onclick: function () { if (R.t !== x[0]) { R = { t: x[0], v: x[0] === "fine" ? 3 : x[0] === "cap" ? 3 : x[0] === "tax" ? 3 : 0 }; } draw(); put(); } }); }));
+    function put() {
+      state.g.rule = { t: R.t, v: R.v }; var s = ruSim(k, r1, R);
+      if (!state.g.ruBest || s.total > state.g.ruBest.s) { state.g.ruBest = { s: s.total, lit: fac ? null : !!s.lit, r: { t: R.t, v: R.v } }; }
+      state.g.ruN = state.g.ruN || {}; state.g.ruN[ruKey(R)] = 1;
+      if (cls) { state.g.pol = R.t; clsPush(); } save(); show(s);
+    }
+    function gauge(l, v, was, max) {
+      var b = el("b"), m = el("i"); b.style.width = Math.max(0, Math.min(100, 100 * v / max)) + "%"; m.style.left = Math.max(0, Math.min(100, 100 * was / max)) + "%";
+      return el("div", { class: "ru-g" }, [el("span", { text: l }), el("span", { class: "tr" }, [b, m]), el("em", { text: String(v) })]);
+    }
+    function show(s) {
+      town.ruSet(s); nums.textContent = "";
+      if (fac) { nums.appendChild(gauge("물고기", s.fish, base.fish, 100)); nums.appendChild(gauge("공장 점수", s.me, base.me, 28)); nums.appendChild(gauge("반 전체 점수", s.total, base.total, Math.max(base.total * 1.6, 1))); }
+      else { nums.appendChild(gauge("모인 동전", s.sum, s.thr, G.coins * r1.n)); nums.appendChild(gauge("반 전체 점수", s.total, base.total, (G.coins + G.prize) * r1.n)); }
+      nums.appendChild(el("p", { class: "ru-tick", text: fac ? "세로줄은 첫 판이야." : "모인 동전이 세로줄에 닿으면 등대가 켜져." }));
+      var B = state.g.ruBest, n = Object.keys(state.g.ruN || {}).length; best.hidden = n < 2 || !B; if (B) { best.textContent = "돌려 본 것 가운데 반 점수가 가장 큰 규칙: " + ruLab(B.r) + " · " + B.s + "점" + (fac ? "" : ruSim(k, r1, B.r).lit ? " · 등대 켜짐" : " · 등대 꺼짐"); }
+      go.disabled = n < 1; Array.prototype.forEach.call(tb.children, function (b, i) { b.setAttribute("aria-pressed", String(types[i][0] === R.t)); });
+    }
+    function draw() {
+      dial.textContent = ""; var Z = RU_T[R.t];
+      if (!Z) { dial.appendChild(el("p", { class: "ru-non", text: fac ? "규칙 없이 첫 판 그대로 가 보는 거야." : "세금 없이, 각자 내고 싶은 만큼 다시 내 보는 거야." })); return; }
+      var out = el("b", { class: "ru-v", text: String(R.v) }), u = R.t === "fine" ? "점" : "개";
+      var inp = el("input", { type: "range", id: "ru-dial", min: String(Z[0]), max: String(Z[1]), step: "1", value: String(R.v), "aria-label": R.t === "fine" ? "하나 만들 때마다 낼 세금" : R.t === "cap" ? "한 공장이 만들 수 있는 수" : "한 사람이 낼 세금" });
+      function set1(v) { R.v = Math.max(Z[0], Math.min(Z[1], v)); inp.value = String(R.v); out.textContent = String(R.v); inp.style.setProperty("--p", (100 * (R.v - Z[0]) / (Z[1] - Z[0])) + "%"); put(); }
+      inp.addEventListener("input", function () { set1(Number(inp.value)); });
+      dial.appendChild(el("p", { class: "ru-say" }, [el("span", { text: R.t === "fine" ? "공장은 하나 만들 때마다 세금" : R.t === "cap" ? "공장 하나는 많아도" : "모두 똑같이 세금" }), out, el("span", { text: u + (R.t === "cap" ? "까지만" : "") })]));
+      dial.appendChild(el("div", { class: "ru-row" }, [el("button", { type: "button", class: "ru-pm", id: "ru-m", "aria-label": "하나 내리기", text: "−", onclick: function () { set1(R.v - 1); } }), inp, el("button", { type: "button", class: "ru-pm", id: "ru-p", "aria-label": "하나 올리기", text: "+", onclick: function () { set1(R.v + 1); } })]));
+      inp.style.setProperty("--p", (100 * (R.v - Z[0]) / (Z[1] - Z[0])) + "%");
+    }
+    var go = el("button", { type: "button", class: "primary", id: "ru-go", text: "이 규칙으로 두 번째 판 하기", onclick: function () { state.g.pol = R.t; save(); render(); try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } } });
+    var team = cls ? el("div", { class: "ru-team", role: "group", "aria-label": "모둠 번호" }, [el("span", { text: "우리 모둠은" })].concat([1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return el("button", { type: "button", id: "ru-tm" + n, "aria-pressed": String(state.g.team === n), text: String(n), onclick: function (e) { state.g.team = state.g.team === n ? 0 : n; save(); clsPush(); Array.prototype.forEach.call(e.currentTarget.parentNode.querySelectorAll("button"), function (b, i) { b.setAttribute("aria-pressed", String(state.g.team === i + 1)); }); } }); }))) : null;
+    var p = el("section", { class: "panel game ru", id: "ru" }, [
+      el("h2", { text: fac ? "강을 살릴 규칙을 만들어 봐" : "등대를 켤 규칙을 만들어 봐" }), team, town, tb, dial, nums, best,
+      el("p", { class: "ru-note", text: "첫 판에서 " + (cls ? "우리 반이" : "주민들이") + " 고른 숫자로 다시 계산한 그림이야. 진짜로 어떻게 고를지는 두 번째 판에서 나와." }),
+      cls ? gameWait("바꿀 때마다 교실 화면에 떠. 선생님이 규칙 하나를 고르면 두 번째 판이 열려") : el("div", { class: "bar" }, [go])]);
+    draw(); if (first) { show(ruSim(k, r1, R)); go.disabled = true; } else { put(); }
+    if (BOTMODE && cls && first) { window.setTimeout(function () { R = ruBot(k, Math.random); draw(); put(); }, 400 + Math.random() * 1500); }
+    return p;
+  }
+  function ruBot(k, rnd) { var x = rnd(); return k === "social" ? (x < 0.7 ? { t: "fine", v: [2, 4, 5, 6, 6, 8, 10][Math.floor(rnd() * 7)] } : x < 0.92 ? { t: "cap", v: 1 + Math.floor(rnd() * 3) } : { t: "none", v: 0 }) : x < 0.8 ? { t: "tax", v: [3, 5, 6, 7, 7, 8, 10][Math.floor(rnd() * 7)] } : { t: "again", v: 0 }; }
+  /* 교사: 모둠(없으면 같은 규칙)마다 마을 하나 */
+  function ruVillages(T) {
+    var by = {}, any = false, L = students().map(function (x) { var r = x.g && ruClean(x.g.rule); return r ? { r: r, m: x.g.team || 0 } : null; }).filter(Boolean);
+    any = L.some(function (x) { return x.m; });
+    L.forEach(function (x) { var key = any ? "m" + x.m : ruKey(x.r); by[key] = by[key] || { m: any ? x.m : 0, n: 0, c: {} }; by[key].n += 1; var c = by[key].c, rk = ruKey(x.r); c[rk] = c[rk] || { n: 0, r: x.r }; c[rk].n += 1; });
+    return Object.keys(by).map(function (key) { var b = by[key], top = Object.keys(b.c).sort(function (x, y) { return b.c[y].n - b.c[x].n || (x < y ? -1 : 1); })[0]; return { m: b.m, n: b.n, r: b.c[top].r }; })
+      .sort(function (a, b) { return any ? (a.m || 99) - (b.m || 99) : b.n - a.n; }).slice(0, 8);
+  }
+  function ruTop(T) {
+    var c = {}; students().forEach(function (x) { var r = x.g && ruClean(x.g.rule); if (r) { var k = ruKey(r); c[k] = c[k] || { n: 0, r: r }; c[k].n += 1; } });
+    var k = Object.keys(c).sort(function (a, b) { return c[b].n - c[a].n || (a < b ? -1 : 1); })[0];
+    return k ? c[k].r : T.set === "social" ? { t: "fine", v: GAME.social.fine } : { t: "tax", v: Math.round(GAME["public"].cut * 10) };
+  }
+  function ruStart(r) { var g = teach.T.g || {}; tSet({ g: Object.assign({}, g, { r: 2, ph: "pick", pol: r.t, rule: { t: r.t, v: r.v }, t0: Date.now() }) }); }
+  function ruGrid(T) {
+    var g = T.g || {}, V = ruVillages(T);
+    if (g.ph !== "vote" && g.rule) { V = V.filter(function (v) { return ruKey(v.r) === ruKey(g.rule); }).slice(0, 1); if (!V.length) { V = [{ m: 0, n: 0, r: g.rule }]; } }
+    return el("div", { class: "ru-grid n" + V.length, id: "ru-grid" }, V.length ? V.map(function (v, i) {
+      var s = ruSim(T.set, g.res1, v.r), t = ruTown(T.set, "tv"); t.ruSet(s);
+      return el("button", { type: "button", class: "ru-v1", id: "ru-v" + i, disabled: g.ph !== "vote", onclick: function () { ruStart(v.r); } }, [t, el("span", { class: "ru-l" }, [el("b", { text: v.m ? v.m + "모둠" : CLS.demo && v.n ? "옆 폰" : v.n ? v.n + "명" : "고른 규칙" }), el("strong", { text: ruLab(v.r) }), el("em", { text: "반 전체 " + s.total + "점" })])]);
+    }) : [el("p", { class: "ru-none", text: "폰에서 규칙을 만들면 마을이 하나씩 여기에 떠." })]);
+  }
+  /* ================= b-d12 (12-22): 짝이랑 흥정하기 (2차시) =================
+     폰 하나를 사이에 두고 공장 주인(아래)과 강 아래 주민(위, 거꾸로)이 만들 수와 물고기값을 정함. 둘 다 좋다고 해야 약속.
+     숫자는 GAME.social 이익표 그대로. 주민은 공장이 하나 만들 때마다 6점씩 잃음(반 전체 손해를 한 사람으로 줄인 값) */
+  var DEAL_MAX = 30, DEAL_LOSS = 6;
+  function dealOn() { return D2 && setKey === "social" && CLS.role !== "teacher" && !CLS.demo; }
+  /* own: river = 강 주인이 주민(허락 없으면 못 만듦), fac = 공장이 강을 쓸 권리를 가짐 */
+  function dealPts(d) { var P = GAME.social.profit, m = d.own === "river" ? d.m : -d.m; return { f: P[d.q] - m, r: DEAL_MAX - DEAL_LOSS * d.q + m }; }
+  function dealNo(own) { return own === "river" ? { f: 0, r: DEAL_MAX } : { f: GAME.social.profit[5], r: DEAL_MAX - DEAL_LOSS * 5 }; }
+  function dealOpen() {
+    var d = { own: "river", q: 5, m: 0, ok: {} }, o = d2Over("deal", "deal"); o.setAttribute("aria-label", "짝이랑 흥정하기");
+    var town = ruTown("social", "deal"), sides = {};
+    function close() { d2OverClose(o, "down"); render(); }
+    function side(k) {
+      var pts = el("b", { class: "dl-pt" }), no = el("small"), ok = el("button", { type: "button", class: "dl-ok", id: "deal-ok-" + k, onclick: function () { d.ok[k] = !d.ok[k]; draw(); if (d.ok.f && d.ok.r) { window.setTimeout(shake, 450); } } });
+      var ctl = k === "f" ? stepper("deal-q", "만들 수", function () { return d.q + "개"; }, function (n) { d.q = Math.max(1, Math.min(5, d.q + n)); }) : stepper("deal-m", "", function () { return d.m + "점"; }, function (n) { d.m = Math.max(0, Math.min(30, d.m + 2 * n)); });
+      sides[k] = { pts: pts, no: no, ok: ok, ctl: ctl, rule: el("p", { class: "dl-rule" }) };
+      return el("section", { class: "dl-side " + k, "aria-label": k === "f" ? "공장 주인" : "강 아래 주민" }, [el("h3", { text: k === "f" ? "나는 공장 주인" : "나는 강 아래 주민" }), sides[k].rule, el("div", { class: "dl-row" }, [ctl.n, el("div", { class: "dl-me" }, [el("span", { text: "내 점수" }), pts, no])]), ok]);
+    }
+    function stepper(id, lab, val, go) {
+      var v = el("b"), l = el("span", { text: lab });
+      function mv(n) { go(n); d.ok = {}; draw(); }
+      return { l: l, v: v, val: val, n: el("div", { class: "dl-st" }, [l, el("div", null, [el("button", { type: "button", id: id + "-m", "aria-label": "내리기", text: "−", onclick: function () { mv(-1); } }), v, el("button", { type: "button", id: id + "-p", "aria-label": "올리기", text: "+", onclick: function () { mv(1); } })])]) };
+    }
+    var A = side("r"), B = side("f"), board = el("div", { class: "dl-board" }, [A, el("div", { class: "dl-mid" }, [town]), B]);
+    function draw() {
+      var s = dealPts(d), n = dealNo(d.own), fish = 100 - 16 * d.q;
+      town.ruSet({ clean: ruMurk(fish), fish: fish }, "물고기 " + fish + "마리");
+      sides.r.ctl.l.textContent = d.own === "river" ? "공장이 줄 물고기값" : "공장에 줄 값";
+      ["f", "r"].forEach(function (k) {
+        var S = sides[k]; S.ctl.v.textContent = S.ctl.val(); S.pts.textContent = s[k] + "점"; S.pts.classList.toggle("up", s[k] > n[k]); S.no.textContent = "약속 안 하면 " + n[k] + "점";
+        S.ok.textContent = d.ok[k] ? "좋아! 짝을 기다리는 중" : "이 약속, 좋아"; S.ok.setAttribute("aria-pressed", String(!!d.ok[k]));
+      });
+      sides.f.rule.textContent = d.own === "river" ? "강은 주민 거야. 허락을 받아야 만들 수 있어." : "이번엔 공장이 강을 쓸 권리를 가졌어.";
+      sides.r.rule.textContent = d.own === "river" ? "강은 내 거야. 허락 없이는 못 만들어." : "이번엔 공장이 강을 쓸 권리를 가졌어. 줄이려면 값을 줘야 해.";
+    }
+    function shake() {
+      if (!(d.ok.f && d.ok.r) || o.querySelector(".dl-end")) { return; }
+      var s = dealPts(d), n = dealNo(d.own); state.deal = state.deal || { log: [] };
+      state.deal.log = (state.deal.log || []).filter(function (x) { return x.own !== d.own; }).concat([{ own: d.own, q: d.q, m: d.m, f: s.f, r: s.r }]); state.deal.done = true; save();
+      var both = s.f >= n.f && s.r >= n.r, end = el("div", { class: "dl-end", role: "status" });
+      end.appendChild(el("p", { class: "dl-hs", text: "약속!" }));
+      end.appendChild(el("p", { class: "dl-sum", text: d.q + "개만 만들고, " + (d.own === "river" ? "공장이 주민에게 " : "주민이 공장에 ") + d.m + "점을 주기로 했어. 물고기는 " + (100 - 16 * d.q) + "마리 남아." }));
+      end.appendChild(el("p", { text: d.m ? (both ? "약속 안 했을 때보다 둘 다 손해가 없어." : "약속 안 하는 게 나은 사람이 있어. 그 사람은 왜 좋다고 했을까?") : "값은 안 오갔어. 약속만으로 괜찮은지 짝에게 물어봐." }));
+      var q = el("div", { class: "dl-q" }, [el("h3", { text: "이제도 ‘외부 효과’일까?" })]), ans = el("p", { class: "dl-a", hidden: true });
+      var bs = [["y", "맞아"], ["n", "이제 아니야"]].map(function (x) { return el("button", { type: "button", id: "deal-a-" + x[0], text: x[1], onclick: function () {
+        state.deal.ans = x[0]; save(); bs.forEach(function (b) { b.setAttribute("aria-pressed", String(b.id === "deal-a-" + x[0])); }); ans.hidden = false; more.hidden = false;
+        ans.textContent = ((x[0] === "n") === !!d.m ? "맞았어. " : "다시 볼까? ") + (d.m ? "강이 받는 손해에 값이 오갔으니까, 이제 외부 효과가 아니야. 거래 바깥에 있던 일을 둘이 거래 안으로 데려온 거야." : "값이 안 오갔으니까 줄어든 물고기는 여전히 외부 효과야. 다시 해서 값을 정해 봐.");
+      } }); });
+      q.appendChild(el("div", { class: "dl-yn" }, bs)); q.appendChild(ans); end.appendChild(q);
+      var next = d.own === "river" ? "fac" : "river";
+      var more = el("div", { class: "dl-more", hidden: true }, [
+        el("button", { type: "button", class: state.deal.log.length > 1 ? "ghost" : "primary", id: "deal-next", text: next === "fac" ? "권리가 공장에 있다면? 한 번 더" : "처음 규칙으로 한 번 더", onclick: function () { d.own = next; d.q = 5; d.m = 0; d.ok = {}; end.remove(); draw(); } }),
+        el("button", { type: "button", class: state.deal.log.length > 1 ? "primary" : "ghost", id: "deal-end", text: "필기본으로", onclick: close })]);
+      end.appendChild(more); o.appendChild(end);
+    }
+    var intro = el("div", { class: "dl-end dl-in" }, [town.cloneNode(true), el("h2", { text: "짝이랑 흥정하기" }), el("p", { text: "폰을 둘 사이에 놓고 마주 앉아. 아래쪽은 공장 주인, 위쪽은 강 아래 주민이야." }), el("p", { text: "몇 개를 만들지, 물고기값을 얼마로 할지 말로 정해. 둘 다 ‘좋아’를 눌러야 약속이 돼." }), el("p", { class: "dl-sm", text: "혼자면 두 자리를 다 맡아 봐." }),
+      el("button", { type: "button", class: "primary", id: "deal-go", text: "흥정 시작", onclick: function () { intro.remove(); } }), el("button", { type: "button", class: "ghost", id: "deal-x0", text: "다음에 하기", onclick: close })]);
+    o.appendChild(board); o.appendChild(el("button", { type: "button", class: "dl-x", id: "deal-x", "aria-label": "그만하기", text: "×", onclick: close })); o.appendChild(intro); draw(); intro.querySelector(".hi").style.opacity = "1"; intro.querySelector(".ru-cap").remove();
+  }
+  function dealNote(push) {
+    var D = state.deal; if (setKey !== "social" || !D || !D.done || !(D.log || []).length) { return false; }
+    push(el("h4", { class: "nt-h" }, [el("span", { class: "nt-h-in", text: "짝이랑 흥정한 약속" })]), true);
+    push(el("div", { class: "nt-me" }, [bubble(D.log.map(function (x) { return [x.own === "river" ? "강이 주민 것일 때" : "공장이 강을 쓸 권리를 가질 때", x.q + "개 만들고 " + (x.own === "river" ? "공장 → 주민 " : "주민 → 공장 ") + x.m + "점 · 공장 " + x.f + "점, 주민 " + x.r + "점"]; }))]));
+    push(hand("값이 오가면 거래 안의 일이 돼. 그래서 외부 효과가 아니야.", "c-pen nt-note")); return true;
+  }
+  /* ================= b-d12 (12-22): 교사가 짠 대로 마을이 바뀌는 화면 + 짠 판 → 우리 반에서 생긴 일 ================= */
+  function twSample(n, k) { var r = seeded("town" + k), a = []; for (var i = 0; i < 120; i += 1) { a.push(fromDist(k === "social" ? VILLAGE.factory : VILLAGE.lighthouse, r)); } return a; }
+  function twPlan() {
+    var k = PS.key; if (!planHasNum(k)) { return null; }
+    var a = ruTown(k, "ps1"), b = ruTown(k, "ps1"), l1, l2, s1, s2, foot;
+    if (k === "social") {
+      var fine = PS.p.fine || 6, r1 = { qs: twSample(PS.n, k), nr: 0 }; s1 = ruSim(k, r1, { t: "none", v: 0 }); s2 = ruSim(k, r1, { t: "fine", v: fine });
+      l1 = "첫 판 · 세금 없음"; l2 = "세금 " + fine + "점이면"; foot = "학생 폰의 ‘규칙 만들기’가 세금 " + fine + "점에서 시작해.";
+    } else {
+      var cut = PS.p.cut || 0.7, f = planLight(PS.n, cut), t = Math.round(cut * 10); s1 = { clean: 1 - f / 100, cap: "켜질 때 " + (100 - f) + "%" }; s2 = { clean: 1, lit: true };
+      l1 = "첫 판 · 각자 내고 싶은 만큼"; l2 = "세금 " + t + "개씩 걷으면"; foot = "학생이 ‘규칙 만들기’에서 세금을 " + t + "개까지 올려야 등대가 켜져.";
+    }
+    var prev = PS.tw && PS.tw.k === k ? PS.tw : { s1: s1, s2: s2 }; PS.tw = { k: k, s1: s1, s2: s2 };
+    a.ruSet(prev.s1, s1.cap); b.ruSet(prev.s2, s2.cap); window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { a.ruSet(s1, s1.cap); b.ruSet(s2, s2.cap); }); });
+    return el("div", { class: "tw", id: "ps-town" }, [el("h3", { text: "이 판대로 하면 마을은" }), el("div", { class: "tw-2" }, [el("figure", null, [a, el("figcaption", { text: l1 })]), el("figure", null, [b, el("figcaption", { text: l2 })])]), el("p", { class: "ps-d", text: foot }), el("small", { text: "학생들이 고를 법한 숫자를 가정한 어림이야. 진짜 반은 다를 수 있어." })]);
+  }
+  /* 오늘 수업 한 장 맨 위 */
+  function twReport() {
+    var T = teach.T, k = T.set, s = SETS[k], g = T.g || {}, own = CLS.demo ? null : planLoad(k), n = students().length, pct = (T.stats && T.stats.pct) || {};
+    var cs = (s.cases || []).filter(function (c) { return !c.ours && !/^우리 반/.test(c.who || ""); }), tw = cs.filter(function (c) { return !c.real; });
+    var rows = [], split = cs.slice().sort(function (a, b) { return Math.abs((pct[a.id] || 0) - 50) - Math.abs((pct[b.id] || 0) - 50); })[0];
+    rows.push(["비교할 사연 " + cs.length + "편 (닮은꼴 " + tw.length + "편)", cs.map(function (c) { return c.who; }).join(", "), n && split && T.open >= 1 ? "가장 갈린 사연은 「" + split.who + "」, " + (pct[split.id] || 0) + "%가 같은 종류로 넣음" : "아직 기록이 없어요"]);
+    if (planHasNum(k)) {
+      var fac = k === "social", set1 = fac ? "규칙 만들기 시작 세금 " + ((T.plan && T.plan.fine) || 6) + "점" : "등대가 켜지는 기준 " + Math.round(GAME["public"].cut * 100) + "%";
+      var got = !g.res1 ? "게임을 안 했어요" : (fac ? "물고기 " + g.res1.fish + "마리" : "등대 " + (g.res1.lit ? "켜짐" : "꺼짐")) + (g.res2 ? " → 반이 고른 규칙 「" + polLabel(k, g.pol) + "」 → " + (fac ? "물고기 " + g.res2.fish + "마리" : "등대 " + (g.res2.lit ? "켜짐" : "꺼짐")) : " (두 번째 판은 안 했어요)");
+      rows.push(["숫자", set1, got]);
+    }
+    var L = JD[k] || [], bad = L.map(function (c) { var v = (T.jdp || {})[c.id] || [0, 0], t = v[0] + v[1]; return { c: c, p: t ? Math.round(100 * (c.g ? v[1] : v[0]) / t) : -1 }; }).filter(function (x) { return x.p >= 0; }).sort(function (a, b) { return b.p - a.p; })[0];
+    rows.push(["물을 말", planQ(T), bad ? "사건 「" + bad.c.s + "」에서 " + bad.p + "%가 설계와 다르게 봄" : "사건 판정 기록이 없어요"]);
+    rows.push(["이렇게 짠 까닭", own && own.why ? own.why : "(판 짜기에서 안 적었어요)", "뜻대로 됐나요? ______________________"]);
+    var box = el("section", { class: "tw-rep", id: "tw-rep" }, [el("h3", { text: "내가 짠 판 → 우리 반에서 생긴 일" })]);
+    if (g.res1 && planHasNum(k)) {
+      var fig = function (r, t) { var x = ruTown(k, "rep"); x.ruSet(k === "social" ? { clean: ruMurk(r.fish), fish: r.fish } : { clean: r.lit ? 1 : 0, lit: r.lit }); return el("figure", null, [x, el("figcaption", { text: t })]); };
+      box.appendChild(el("div", { class: "tw-2" }, [fig(g.res1, "첫 판"), g.res2 ? fig(g.res2, "두 번째 판 · " + polLabel(k, g.pol)) : null]));
+    }
+    box.appendChild(el("table", { class: "lbd-rep-tb tw-tb" }, [el("tr", null, [el("th", { text: "" }), el("th", { text: "내가 짠 것" }), el("th", { text: "우리 반에서 생긴 일" })])].concat(rows.map(function (r) { return el("tr", null, [el("th", { text: r[0] }), el("td", { text: r[1] }), el("td", { text: r[2] })]); }))));
+    return box;
+  }
   var GAME = {
     social: { kind: "factory", title: "강가 공장", limit: 240, rules: 180,
       profit: [0, 10, 18, 23, 26, 28], qMin: 1, qMax: 5, qDefault: 3,
@@ -5309,7 +5829,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   function predHit(pv, fish) { return pv != null && predBin(pv) === predBin(fish); }
   function predMid(i) { var b = GAME.social.predBins[i]; return Math.round((b[0] + b[1]) / 2); }
   function predLabel(v) { var b = GAME.social.predBins[predBin(v)]; return b ? b[0] + "~" + b[1] + "마리" : v + "마리"; }
-  function polLabel(key, p) { var x = (GAME[key].pols || []).filter(function (q) { return q[0] === p; })[0]; return x ? x[1] : ""; }
+  function polLabel(key, p) { if (ruOn(key)) { if (p === "fine") { return "세금 " + GAME[key].fine + "점 매기기"; } if (p === "cap") { return "생산 " + GAME[key].cap + "개까지로 규제"; } if (p === "tax") { return "세금 " + GAME[key].tax + "개씩 걷기"; } } var x = (GAME[key].pols || []).filter(function (q) { return q[0] === p; })[0]; return x ? x[1] : ""; }
 
   /* ---- the one place where outcomes and bands are decided (QA: 경계값 대조 테스트용) ---- */
   // factory: fish ≤ 44 big · 45~60 some · ≥ 61 tiny | lighthouse: < 55% far · < threshold near · lit
@@ -5343,7 +5863,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       var fsc = qs.map(function (q) { return G.profit[q] - (res.pol === "fine" ? G.fine * q : 0); });
       res.fsc = r1d(avgOf(fsc));
       res.fund = res.pol === "fine" ? qs.reduce(function (a, q) { return a + G.fine * q; }, 0) : 0; // 걷은 세금은 마을 금고로: 반 전체 점수에 더함 (근거 팀 09)
-      res.total = res.fund + fsc.reduce(function (a, b) { return a + b; }, 0) + rs.reduce(function (a, p) { return a + Math.round(res.fish / 5) + (predHit(p.pv, res.fish) ? G.bonus : 0); }, 0);
+      res.total = res.fund + fsc.reduce(function (a, b) { return a + b; }, 0) + rs.reduce(function (a, p) { return a + Math.round(res.fish / 5); }, 0); // 맞힘 점수는 내 점수에만. 반 전체 점수는 규칙 만들기 계산과 같게
     } else {
       var cs = picks.map(function (p) { return res.pol === "tax" ? G.tax : (p.c == null ? G.cDefault : Math.max(0, Math.min(G.coins, p.c))); });
       res.thr = Math.ceil(G.cut * G.coins * n);
@@ -5404,7 +5924,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         var isF = i < nf - (meF ? 1 : 0);
         if (isF) {
           var q = prevPicks ? prevPicks[i].q : fromDist(VILLAGE.factory, rnd);
-          if (round === 2) { q = pol === "fine" ? fromDist(VILLAGE.factoryFine, rnd) : pol === "cap" ? Math.min(q, G.cap) : q; }
+          if (round === 2) { q = pol === "fine" ? Math.min(5, ruQ(q, { t: "fine", v: G.fine }) + (rnd() < 0.18 ? 1 : 0)) : pol === "cap" ? Math.min(q, G.cap) : q; }
           picks.push({ f: true, q: q });
         } else { picks.push({ f: false, pv: predMid(Math.min(3, Math.floor(rnd() * 3.2))) }); }
       } else {
@@ -5449,7 +5969,8 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     return v;
   }
   /* the class's story card for round 1, or the round-2 story */
-  function resultStory(key, r1, r2) {
+  function resultStory(key, r1, r2) { return ruFix(resultStory0(key, r1, r2), key, r2); }
+  function resultStory0(key, r1, r2) {
     if (isCh(key)) { return chStory(key, r1, r2); }
     var G = GAME[key], pre = G.kind === "factory" ? "R2-" : "R3-", id = pre + (r2 ? r2.band : r1.band), S = storyById(id);
     if (!S) { return null; }
@@ -5580,7 +6101,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       if (CLS.demo) { T.plan = null; }
       else if (T.planKey !== T.set) { T.plan = planSend(T.set, planLoad(T.set)); T.planKey = T.set; }
     }
-    ["social", "public"].forEach(function (k) { planNums(k, planOf(k)); });
+    ["social", "public"].forEach(function (k) { planNums(k, planOf(k)); }); ruNums();
   }
   /* 학생 폰: 받은 판을 걸러서 쓰고, 수업이 끝난 뒤 혼자 볼 때도 남게 한다 */
   function planTake(T) { T.plan = T.plan ? planClean(T.set, T.plan) : null; }
@@ -5616,12 +6137,14 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       if (!twin.length) { return; }
       if (who.length) { out.push(["ok", PLAN_NO[i] + (i % 2 ? "를" : "을") + " 놓치면 걸러져", "‘" + who[0].who + "’에 " + PLAN_NO[i] + (i % 2 ? "가" : "이") + " 빠져 있어."]); }
       else if (key === "opp" && i === 0) { return; }
+      else if (p.ids.slice().sort().join() === BASE_IDS[key].slice().sort().join()) { out.push(["tip", PLAN_NO[i] + (i % 2 ? "가" : "이") + " 빠진 닮은꼴도 넣어 볼 수 있어", "‘" + t + "’를 따지게 하고 싶을 때 하나 더하면 돼. 그대로 둬도 괜찮아."]); }
       else { out.push(["warn", PLAN_NO[i] + (i % 2 ? "를" : "을") + " 놓쳐도 모르고 지나가", "‘" + t + "’가 빠진 닮은꼴이 없어."]); }
     });
     cs.forEach(function (c) { var w = planSurf(key, c); if (w.length) { out.push(["warn", "‘" + c.who + "’는 겉 낱말이 겹쳐", "기준 이야기에도 나오는 말이야: " + w.join(", ") + ". 속을 안 보고 낱말로 고를 수 있어."]); } });
     var m = planMin(p);
     if (m > 50) { out.push(["warn", "50분을 넘을 것 같아", "어림 " + m + "분. 사연 한 편에 " + PLAN_PER + "분쯤 걸린다고 봤어."]); }
     else { out.push(["ok", "어림 " + m + "분", "50분에서 " + (50 - m) + "분 남아."]); }
+    if (ruOn(key)) { out.push(["tip", "규칙 만들기까지 하면 어림 " + (m + 5) + "분", m + 5 > 50 ? "50분을 넘어. 규칙 만들기는 다음 시간 첫머리로 넘겨도 돼." : "빠듯하면 사건 카드를 2장으로 줄이거나, 다음 시간 첫머리로 넘겨도 돼."]); }
     return out;
   }
   function planPrompt(key, drop, stuff) {
@@ -5779,7 +6302,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     kids.push(el("div", { class: "ps-n" }, [el("label", { for: "ps-n", text: "우리 반 인원" }), n]));
     kids.push(el("div", { class: "ps-sim", id: "ps-sim", "aria-live": "polite" }));
     window.setTimeout(planSim, 0);
-    return PS.key === "public" ? planSec("2. 등대는 얼마나 모여야 켜질까", "반 전체 동전의 몇 퍼센트가 모이면 켜질지 정해.", kids) : planSec("2. 세금은 얼마로 할까", "두 번째 판에서 하나 만들 때마다 공장이 내는 점수야. 첫 판에는 없어.", kids);
+    return PS.key === "public" ? planSec("2. 등대는 얼마나 모여야 켜질까", "반 전체 동전의 몇 퍼센트가 모이면 켜질지 정해.", kids) : planSec("2. 세금은 얼마로 할까", "학생이 ‘규칙 만들기’에서 돌려 볼 첫 숫자야. 첫 판에는 세금이 없어.", kids);
   }
   function planSim() {
     var b = document.getElementById("ps-sim"); if (!b || !PS) { return; } b.textContent = "";
@@ -5807,7 +6330,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     var why = el("textarea", { id: "ps-why", rows: "2", maxlength: "200", placeholder: "예: 지난 시간에 겉만 보고 고른 학생이 많아서, 장소가 전혀 다른 사연으로 바꿨다." }); why.value = p.why;
     why.addEventListener("input", function () { p.why = why.value; planTouch(); });
     return planSec((planHasNum(k) ? "3" : "2") + ". 묶은 뒤 무엇을 물을까", "묶기를 마감하면 교사 화면 아래 ‘지금 읽어 줄 한 줄’에 떠. 후보를 고르거나 고쳐 써.", [box, el("label", { for: "ps-q", text: "수업에 띄울 발문" }), ta,
-      el("label", { for: "ps-why", text: "왜 이렇게 짰는지 (나만 봐)" }), why]);
+      el("label", { for: "ps-why", text: "왜 이렇게 짰는지 (학생에게는 안 보여. ‘오늘 수업 한 장’에 나와)" }), why]);
   }
   function planName(k, id) { var c = planCases(k, { ids: [id], own: PS.p.own })[0]; return c ? c.who : "지운 사연"; }
   function planLogBox() {
@@ -5824,9 +6347,10 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     var a = document.getElementById("ps-side"); if (!a || !PS) { return; }
     var k = PS.key, C = planCheck(k, PS.p, PS.n), warn = C.filter(function (c) { return c[0] === "warn"; });
     a.textContent = "";
+    var twn = twPlan(); if (twn) { a.appendChild(twn); }
     a.appendChild(el("h3", { text: "앱이 미리 본 것" }));
     a.appendChild(el("p", { class: "ps-d", text: warn.length ? "다시 볼 곳 " + warn.length + "군데. 알려 주기만 해. 이대로 갈지는 선생님이 정해." : "걸리는 곳이 없어. 그래도 사연은 한 번 읽어 봐 줘." }));
-    a.appendChild(el("ul", { class: "ps-ck", id: "ps-ck" }, warn.concat(C.filter(function (c) { return c[0] === "ok"; })).map(function (c) { return el("li", { class: c[0] }, [el("b", { text: c[1] }), el("span", { text: c[2] })]); })));
+    a.appendChild(el("ul", { class: "ps-ck", id: "ps-ck" }, warn.concat(C.filter(function (c) { return c[0] !== "warn"; })).map(function (c) { return el("li", { class: c[0] }, [el("b", { text: c[1] }), el("span", { text: c[2] })]); })));
     a.appendChild(el("div", { class: "ps-go" }, [
       el("button", { type: "button", class: "ps-btn", id: "ps-host", text: "이 판으로 수업 열기", onclick: function () { planStart(false); } }),
       el("button", { type: "button", class: "ps-btn ghost", id: "ps-try", text: "학생처럼 먼저 해 보기", onclick: function () { planStart(true); } }),
@@ -5931,7 +6455,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   /* 묶기 결과 (AI 시범 P3, 콘텐츠 3절): shown only from the real-name step on, neutral marks, no counts */
   var RES_LINE = {
     s2: "청년은 꿀을 팔았을 뿐인데, 상관없던 과수원이 사과가 늘고도 그 값을 낸 적이 없어. 손해가 아니라 이익일 뿐, 우리 반 강 이야기와 속이 같아.",
-    s4: "친구들은 자기 돈 내고 맞았는데, 못 맞은 나까지 감기를 피했고 나는 아무것도 안 냈어. 이익 쪽이지만 속이 같아.",
+    s4: "친구들은 자기 돈 내고 맞았는데, 못 맞은 나까지 독감을 피했고 나는 아무것도 안 냈어. 이익 쪽이지만 속이 같아.",
     n1: "물가에서 손해가 난 건 비슷해도, 여기선 줄어든 손님만큼 돈이 봉투로 들어와. 돈이 오갔으니 우리 반 이야기와 속이 달라.",
     s8: "손해를 본 건 게임을 한 나 자신! 상관없는 다른 사람이 손해를 본 게 아니야.",
     p2: "지나가는 누구도 불빛을 못 보게 막을 수 없고, 사람이 많아도 내 발밑이 어두워지지 않아. 우리 반 등대 불빛과 속이 같아.",
@@ -5966,7 +6490,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       fine: "이번 판은 하나 만들 때마다 " + G.fine + "점을 세금으로 내. 바뀐 이익표: " + (G.profit || []).slice(1).map(function (v, i) { var q = i + 1; return q + "개 " + String(v - G.fine * q).replace("-", "−") + "점"; }).join(" · ") + ". 걷은 세금은 마을 금고에 모여서 우리 반 전체 점수에 들어가.",
       cap: "이번 판은 " + Array.apply(null, Array(G.cap || 1)).map(function (x, i) { return (i + 1) + "개"; }).join("나 ") + "만 만들 수 있어.",
       none: "이번 판도 첫 판과 같은 이익표야.",
-      tax: "정부가 모두에게서 세금 " + G.tax + "개씩 걷어 등대를 직접 켜.",
+      tax: "정부가 모두에게서 세금 " + G.tax + "개씩 걷어 등대에 써.",
       again: "대책 없이 한 번 더 모아."
     }[pol] || polLabel(setKey, pol);
     var prev = !r1 ? "" : G.kind === "factory" ? "지난 판: 물고기 " + r1.fish + "마리 남음 · 공장 평균 " + r1.avg + "개" : "지난 판: 동전 " + r1.sum + " / " + r1.thr + " · 등대 " + (r1.lit ? "켜짐" : "꺼짐");
@@ -6028,7 +6552,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
           body.appendChild(optGrid("c2", TAXBINS.map(function (b, i) { return { id: "g-sp" + i, v: i, t: b[2] }; }), draft.sp, function (v) { choose({ sp: v, c: G.tax }); }));
         } else {
           body.appendChild(el("p", { class: "g-q", text: r === 1 ? "등대 모금함(다 같이 모으는 돈)에 동전 몇 개를 낼까?" : "등대 모금함에 동전 몇 개를 낼까?" }));
-          body.appendChild(el("p", { class: "note", text: "반 전체에서 동전이 " + Math.round(G.cut * 100) + "% 넘게 모이면 등대가 켜져. 켜지면 낸 사람도 안 낸 사람도 배가 무사해서 모두 " + G.prize + "점. 낸 동전은 안 돌아오고, 남긴 동전은 네 점수야." }));
+          body.appendChild(el("p", { class: "note", text: "반 전체에서 동전이 " + Math.round(G.cut * 100) + "% 이상 모이면 등대가 켜져. 켜지면 낸 사람도 안 낸 사람도 배가 무사해서 모두 " + G.prize + "점. 낸 동전은 안 돌아오고, 남긴 동전은 네 점수야." }));
           body.appendChild(el("p", { class: "note", text: "물빛 점수라 실제로 잃는 건 없어. 등대가 안 켜져도 낸 동전은 기금에 남아." }));
           body.appendChild(optGrid("c6 coins", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (c) { return { id: "g-c" + c, v: c, t: String(c), s: "개" }; }), draft.c, function (c) { choose({ c: c }); }));
         }
@@ -6100,7 +6624,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         var tb = TAXBINS[pick.sp] || null, h1 = (pick.lp === "y") === !!res.lit, h2 = !!(tb && sc != null && sc >= tb[0] && sc <= tb[1]);
         box.appendChild(el("p", { text: "내 예측: 등대 " + (pick.lp === "y" ? "켜진다" : "안 켜진다") + (tb ? " · " + tb[2] : "") + " → " + (h1 && h2 ? "둘 다 맞았어" : h1 || h2 ? "하나 맞았어" : "둘 다 빗나갔어") }));
       }
-      box.appendChild(el("p", { class: "g-ask", text: res.pol === "tax" ? "이번엔 왜 켜졌을까? 그 대신 무엇을 내주었을까?" : res.lit ? "안 낸 배는 어떻게 됐을까?" : "왜 동전이 모자랐을까?" }));
+      box.appendChild(el("p", { class: "g-ask", text: res.pol === "tax" ? (res.lit ? "이번엔 왜 켜졌을까? 그 대신 무엇을 내주었을까?" : "모두 냈는데 왜 안 켜졌을까? 세금을 얼마로 해야 했을까?") : res.lit ? "안 낸 배는 어떻게 됐을까?" : "왜 동전이 모자랐을까?" }));
     }
     return box;
   }
@@ -6160,6 +6684,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       if (CLS.role === "student" && g.r === 2 && g.ph === "pick") { return gameStep(2); }
       if (!CLS.role && pol) { return gameStep(2); }
       var voting = !CLS.role || g.ph === "vote";
+      if (voting && ruOn(setKey)) { return ruPanel(r1); }
       var p = el("section", { class: "panel game" }, [el("h2", { text: "대책 판 · 무엇을 바꿔 볼까" }), resultBox(setKey, 1)]);
       if (!voting) { p.appendChild(gameWait("선생님이 대책 투표를 열면 시작해")); return p; }
       var acpc = acPolCmp(setKey); if (acpc) { p.appendChild(acpc); }
@@ -6519,7 +7044,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     var cards = el("div", { class: "cards" }, cases().map(function (c) { return storyCard(c, true); }));
     countNode = el("span", { class: "count", "aria-live": "polite" });
     nextNode = el("button", { type: "button", class: "primary", id: "to-step-2", text: "이 묶음에 이름 붙이러 가기", onclick: function () {
-      if (document.getElementById("one-ask")) { go(2); return; }
+      go(2); return;
       var miss = cases().filter(function (c) { return !c.ours && state.picks[c.id] && !hlSet(c.id).length; });
       var box = el("div", { class: "one-ask", id: "one-ask", role: "group" }, [
         el("p", { class: "one-ask-t", text: miss.length ? "형광펜을 아직 안 그은 사연이 있어: " + miss.map(function (c) { return c.who; }).join(", ") + ". 같은 종류라고 본 까닭이 되는 낱말을 그어 봐." : "넣은 사연마다 형광펜을 그었어. 그은 낱말이 ‘같은 종류’라고 본 까닭과 맞는지 한 번 더 봐." }),
@@ -6702,7 +7227,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       FRAME === "after" ? null : (jdOn() ? jdBox(function () { fxJdLive = false; fxTtl(); var f = document.getElementById(re ? "def-input" : "name-input"); if (f) { try { f.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* ignore */ } window.setTimeout(function () { f.focus(); }, 300); } }) : switchBox()),
       re ? null : field("name-input", "내가 붙인 이름", s.nameHint, name),
       field("def-input", re ? "다시 쓴 뜻" : "뜻을 한 문장으로", re ? "묶은 사연 하나하나에 대 봐. 다 맞으면 된 거야." : "무엇이 같아서 한 묶음인지가 드러나게 써 봐.", def),
-      field("why-input", "이렇게 묶은 까닭 (써도 되고 안 써도 돼)", null, why),
+      state.why ? field("why-input", "이렇게 묶은 까닭 (써도 되고 안 써도 돼)", null, why) : null,
       why2,
       el("div", { class: "bar" }, [el("span", { class: "count", text: re ? "교과서 뜻은 아직 안 보여" : "교과서 이름은 아직 안 보여" }), next])
     ]);
@@ -6816,7 +7341,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       COPT.forEach(function (x) { var k = x[1].indexOf(". "), p = k > 0 ? x[1].slice(0, k + 1) : x[1].replace(/[.]$/, ""); while (v.indexOf(p) === 0) { v = v.slice(p.length).replace(/^[.\s]+/, ""); } });
       return v;
     }
-    function cmpOk() { return !!state.cmp && (state.cmp !== 2 || !!compare.value.trim()); }
+    function cmpOk() { return !CLS.demo || (!!state.cmp && (state.cmp !== 2 || !!compare.value.trim())); }
     function cmpWhy() { return !state.cmp ? "비교하기 보기 가운데 하나를 고르면 넘어갈 수 있어." : "빠진 것을 빈칸에 쓰면 넘어갈 수 있어."; }
     function cmpSync() {
       var o = COPT.filter(function (x) { return x[0] === state.cmp; })[0], raw = cmpStrip(compare.value.trim()).replace(/[.。]+$/, ""), t = raw.replace(/^(빠진 ?건|둘 ?다 ?담은 ?건)[은는]?\s*/, ""), mid = t === raw && /(빠진 ?건|둘 ?다 ?담은 ?건)/.test(raw), pre0 = o ? o[1].slice(0, o[1].indexOf(". ") + 1) : "";
@@ -7222,7 +7747,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         } else if (b.slot === "mine") {
           if (state.mine.trim()) { push(el("div", { class: "nt-me" }, [bubble([[b.label, state.mine.trim()]])])); }
           else { push(el("div", { class: "nt-me" }, [bubble([[b.label, ""]], 3), fb("아직 비어 있어. 여기에 손으로 적어 봐.")])); }
-          scNotePov(push); lbdPdf(push);
+          ruNote(push); if (!dealNote(push)) { scNotePov(push); } lbdPdf(push);
         }
       }
     });
@@ -7267,7 +7792,9 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     var prev = el("button", { type: "button", class: "ghost", id: "nb-prev", text: "‹ 앞", onclick: function () { goTo(at - 1); } });
     var next = el("button", { type: "button", class: "primary", id: "nb-next", text: "다음 ›", onclick: function () { goTo(at + 1); } });
     function goTo(i) { i = Math.max(0, Math.min(secs.length - 1, i)); try { pager.scrollTo({ left: secs[i].offsetLeft - pager.offsetLeft, behavior: "smooth" }); } catch (e) { pager.scrollLeft = secs[i].offsetLeft - pager.offsetLeft; } paint(i); }
-    function paint(i) { at = i; cnt.textContent = (i + 1) + " / " + secs.length; prev.disabled = i === 0; next.disabled = i === secs.length - 1; }
+    function paint(i) { at = i; cnt.textContent = (i + 1) + " / " + secs.length; prev.disabled = i === 0; next.disabled = i === secs.length - 1; nbFit(); }
+    function nbFit() { var h = secs[at] ? secs[at].offsetHeight : 0; if (h) { pager.style.height = (h + 10) + "px"; } }
+    try { var nbRo = new ResizeObserver(nbFit); secs.forEach(function (x) { nbRo.observe(x); }); } catch (e) { /* 옛 브라우저는 가장 긴 쪽 높이 그대로 */ }
     pager.addEventListener("scroll", function () { var w = pager.clientWidth || 1, i = Math.round(pager.scrollLeft / (w + 12)); if (i !== at) { paint(Math.max(0, Math.min(secs.length - 1, i))); } }, { passive: true });
     paint(0);
     return el("div", { class: "nb", id: "nb" }, [el("h3", { text: "폰으로 읽기" }), pager, el("div", { class: "nb-nav" }, [prev, cnt, next])]);
@@ -7308,7 +7835,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       }
       newPage();
       noteBlocks(s).concat(moreBlocks(s)).forEach(function (node) {
-        if (node.getAttribute("data-page") === "new" && cur.body.childNodes.length) { newPage(); }
+        if (node.getAttribute("data-page") === "new" && cur.body.childNodes.length) { var ls = cur.body.lastChild; if (ls.offsetTop + ls.offsetHeight - cur.body.firstChild.offsetTop > cur.body.clientHeight * 0.45) { newPage(); } }
         cur.body.appendChild(node);
         if (cur.body.scrollHeight > cur.body.clientHeight + 1 && cur.body.childNodes.length > 1) {
           var carry = [node], prev = node.previousSibling;
@@ -7908,7 +8435,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     var G = GAME[key]; if (!G || !G.pols) { return null; }
     var W = {
       fine: ["공장이 강에 준 손해까지 셈에 넣어서 물고기가 덜 줄어", "하나 만들 때마다 공장 점수가 " + (G.fine || 6) + "씩 깎여"],
-      cap: ["생산이 " + (G.cap || 2) + "까지라 물고기가 크게 줄지 않아", "더 만들고 싶어도 " + (G.cap || 2) + "개까지만 만들 수 있어"],
+      cap: ["생산이 " + (G.cap || 2) + "개까지라 물고기가 크게 줄지 않아", "더 만들고 싶어도 " + (G.cap || 2) + "개까지만 만들 수 있어"],
       none: ["공장 이익표가 그대로야", "첫 판처럼 물고기가 줄 수 있어"],
       tax: ["모두 " + (G.tax || 7) + "개씩 내니까 등대가 켜져", "안 내고 싶어도 " + (G.tax || 7) + "개는 내야 해"],
       again: ["내고 싶은 만큼만 내면 돼", "첫 판처럼 모자라서 꺼질 수 있어"]
@@ -8061,7 +8588,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     document.body.classList.toggle("d2-owner", !!document.querySelector("#main #g-q1"));
     if (!D2 || CLS.role === "teacher") { return; }
     d2Boot(); d2HomeBtn();
-    d2Scenes(); d2Meet(); d2Hero(); d2Count(); d2Coin(); d2Reveal(); d2Deck(); d2Listen(); d2Mu(); d2Pov(); jdAgainStudent(); jdRecapBtn(); fxNote(); lbdNote(); gdApply(); gdToday();
+    d2Scenes(); d2Meet(); d2Hero(); d2Count(); d2Coin(); d2Reveal(); d2Deck(); d2Listen(); d2Mu(); d2Pov(); jdAgainStudent(); jdRecapBtn(); fxNote(); lbdNote(); shThree(); shNote(); gdApply(); gdToday();
     var panel = document.querySelector("#main section.panel");
     if (panel && !panel._d2mo) { try { var pend = false; panel._d2mo = new MutationObserver(function () { if (pend) { return; } pend = true; window.requestAnimationFrame(function () { pend = false; d2Coin(); }); }); panel._d2mo.observe(panel, { childList: true, subtree: true }); } catch (e) { /* ignore */ } }
   }
@@ -8122,7 +8649,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     if (d2MeetShown === key) { return; }
     d2MeetShown = key;
     var atStep = state.step, atKey = setKey;
-    if (state.step === 4 && CLS.role === "student" && !CLS.demo) { return; }
+    if (state.step === 4 && (CLS.role === "student" && !CLS.demo || ruOn(setKey))) { return; }
     window.setTimeout(function () {
       if (state.step !== atStep || setKey !== atKey || !document.querySelector("#main #scene-meet")) { return; }
       var o = document.getElementById("d2-noti"); if (o) { o.remove(); }
@@ -8230,7 +8757,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         seen[setKey] = typeof seen[setKey] === "string" ? seen[setKey] : acToday(); try { window.localStorage.setItem("d2rv", JSON.stringify(seen)); } catch (e) { /* ignore */ }
         if (!uiaReduce()) { d2Confetti(pl); }
         var wash = document.querySelector("#main > .a-hero .a-wash"); if (wash) { wash.classList.add("play"); }
-        var finish = function () { cover.classList.add("gone"); pl.classList.remove("d2-rv-on"); if (panel) { panel.classList.remove("d2-rv-wait"); gdDef(panel); gdRefresh(); } jdRecapBtn(); try { acEndCard(panel); } catch (e) { /* ignore */ } window.setTimeout(function () { cover.remove(); }, 400); };
+        var finish = function () { cover.classList.add("gone"); pl.classList.remove("d2-rv-on"); if (panel) { panel.classList.remove("d2-rv-wait"); gdDef(panel); gdRefresh(); } jdRecapBtn(); try { acEndCard(panel); shThree(); } catch (e) { /* ignore */ } window.setTimeout(function () { cover.remove(); }, 400); };
         d2RvAfter(cover, term, finish);
       }, uiaReduce() ? 50 : chars.length * 320 + 600);
     });
@@ -8281,7 +8808,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     var t = s2Tags(c.id).slice().sort(function (a, b) { return a.s - b.s; }), ws = Array.prototype.map.call(p.querySelectorAll(".w"), function (w) { return w.textContent; });
     if (!t.length) { box.appendChild(el("p", { class: "s2-none", text: "아직 그은 말이 없어. 까닭이 보이는 말을 손가락으로 쭉 그어 봐." })); return; }
     t.forEach(function (x) {
-      box.appendChild(el("div", { class: "s2-row" }, [el("span", { class: "s2-tag s2-" + x.k, text: S2K[x.k] }), el("span", { class: "s2-txt", text: ws.slice(x.s, x.e + 1).join(" ") }),
+      box.appendChild(el("div", { class: "s2-row" }, [el("button", { type: "button", class: "s2-tag sh-tagb s2-" + x.k, "aria-label": S2K[x.k] + ", 눌러서 바꾸기", text: S2K[x.k], onclick: function () { shTurn(c, p, box, x); } }), el("span", { class: "s2-txt", text: ws.slice(x.s, x.e + 1).join(" ") }),
         el("button", { type: "button", class: "s2-del", "aria-label": "지우기", text: "✕", onclick: function () { state.rk2[c.id] = s2Tags(c.id).filter(function (y) { return y !== x; }); s2Sync(c.id); s2Paint(p, c.id); s2List(box, c, p); try { gdRefresh(); } catch (e) { /* ignore */ } } })]));
     });
   }
@@ -8315,9 +8842,9 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     p.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); }, true);
     p.addEventListener("pointerdown", function (e) { var i = idx(e.clientX, e.clientY); if (i < 0) { return; } e.preventDefault(); a = b = i; show(); try { p.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ } });
     p.addEventListener("pointermove", function (e) { if (a == null) { return; } var i = idx(e.clientX, e.clientY); if (i >= 0 && i !== b) { b = i; show(); } });
-    function up() { if (a == null) { return; } var lo = Math.min(a, b), hi = Math.max(a, b); a = b = null; s2Pop(c, p, box, lo, hi); }
+    function up() { if (a == null) { return; } var lo = Math.min(a, b), hi = Math.max(a, b); a = b = null; shMark(c, p, box, lo, hi); }
     p.addEventListener("pointerup", up); p.addEventListener("pointercancel", function () { a = b = null; ws().forEach(function (w) { w.classList.remove("s2-sel"); }); });
-    p.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("w")) { e.preventDefault(); e.stopPropagation(); var i = ws().indexOf(e.target); s2Pop(c, p, box, i, i); } }, true);
+    p.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("w")) { e.preventDefault(); e.stopPropagation(); var i = ws().indexOf(e.target); shMark(c, p, box, i, i); } }, true);
   }
   function d2Deck() {
     d2Deck0();
@@ -8331,20 +8858,18 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     Array.prototype.forEach.call(cards.querySelectorAll(".s2-head, .s2-list, .s2-legend, .s2-pop"), function (x) { x.remove(); });
     var rb = bar.querySelector(".d2-rb"), pv = document.getElementById("d2-prev"), nx = document.getElementById("d2-next");
     if (!txt) {
-      card.insertBefore(el("p", { class: "s2-head pic" }, [el("b", { text: "그림만 보고 골라 봐. " }), el("span", { text: s2Ours() + "와 속이 같아 보이면 오른쪽(넣기), 아니면 왼쪽(빼기)으로 밀어." })]), card.firstChild);
+      card.insertBefore(el("p", { class: "s2-head pic" }, [el("b", { text: "첫 느낌부터. " }), el("span", { text: josa(s2Ours(), "과", "와") + " 속이 같아 보이면 오른쪽(넣기), 아니면 왼쪽(빼기)으로 밀어. 읽고 나서 바꿔도 돼." })]), card.firstChild);
       return;
     }
     var inn = !!state.picks[cid], p = card.querySelector(".story");
     card.insertBefore(el("div", { class: "s2-head txt" }, [
-      el("span", { class: "s2-chose " + (inn ? "in" : "out"), text: inn ? "✓ 넣기" : "✕ 빼기" }),
+      el("span", { class: "s2-chose " + (inn ? "in" : "out"), text: ((state.flip || {})[cid] ? "바꿈 → " : "첫 느낌 ") + (inn ? "✓ 넣기" : "✕ 빼기") }),
       el("span", { class: "s2-say", text: "이번엔 글을 읽고, 왜 그렇게 골랐는지 보이는 말을 손가락으로 쭉 그어 봐." }),
-      el("button", { type: "button", class: "s2-again", id: "s2-again", text: "그림으로 다시 고르기", onclick: function () { s2Back[cid] = 1; d2Deck(); } })]), card.firstChild);
+      el("button", { type: "button", class: "sh-flip", id: "s2-flip", text: inn ? "읽어 보니 뺄래" : "읽어 보니 넣을래", onclick: function () { shFlip(cid); } })]), card.firstChild);
     if (s2Go === cid) { s2Go = null; try { card.querySelector(".s2-head").scrollIntoView({ block: "start", behavior: uiaReduce() ? "auto" : "smooth" }); } catch (e) { /* ignore */ } }
     if (p) {
       var box = el("div", { class: "s2-list", "aria-live": "polite" });
       p.parentNode.insertBefore(box, p.nextSibling);
-      var lg = el("p", { class: "s2-legend" }, [el("i", { class: "s2-same" }), el("span", { text: "같은 데 " }), el("i", { class: "s2-diff" }), el("span", { text: "다른 데 " }), el("i", { class: "s2-idk" }), el("span", { text: "잘 모르겠어" })]);
-      box.parentNode.insertBefore(lg, box);
       s2Drag(p, c, box); s2Paint(p, cid); s2List(box, c, p);
     }
     rb.textContent = "";
@@ -9040,6 +9565,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     var at = state.jdi || 0, last = -1;
     function cards() { return jdCards(); }
     function paint() {
+      if (shJdEnd()) { box.textContent = ""; shJdSum(box); return; }
       var L = cards(); if (at >= L.length) { at = L.length - 1; }
       var T = CLS.role === "student" && CLS.T && CLS.T.jd; if (T && T.cur > at && T.cur < L.length) { at = T.cur; state.jdi = at; save(); }
       var c = L[at], mine = state.jd[c.id];
@@ -9051,28 +9577,12 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       last = at;
       box.appendChild(card);
       box.appendChild(el("p", { class: "jd-q", text: "이 사건, " + ours + "와 같은 종류일까?" }));
-      var tiles = el("div", { class: "jd-tiles" + (mine ? " picked" : ""), role: "group", "aria-label": "같은 종류인지 고르기" }, [["y", "같은 종류"], ["n", "다른 종류"]].map(function (o) {
-        return el("button", { type: "button", class: "jd-t" + (mine === o[0] ? " on" : ""), id: "jd-" + o[0], "aria-pressed": String(mine === o[0]), disabled: !!mine, text: o[1], onclick: function () {
-          if (state.jd[c.id]) { return; }
-          state.jd[c.id] = o[0]; save(); if (typeof clsPush === "function") { clsPush(); } paint(); box.dispatchEvent(new CustomEvent("swchange", { bubbles: true }));
-        } });
-      }));
-      box.appendChild(tiles);
       state.jdc = state.jdc || {};
-      if (mine && !state.jdc[c.id]) {
-        box.appendChild(el("p", { class: "jd-sure-q", text: "확실해·반반·찍었어 중 하나를 골라야 다음으로 넘어가" }));
-        box.appendChild(el("div", { class: "jd-sure", role: "group", "aria-label": "얼마나 확실한지" }, [["s", "확실해"], ["h", "반반"], ["g", "찍었어"]].map(function (o) {
-          return el("button", { type: "button", id: "jdc-" + o[0], text: o[1], onclick: function () { state.jdc[c.id] = o[0]; save(); if (typeof clsPush === "function") { clsPush(); } paint(); box.dispatchEvent(new CustomEvent("swchange", { bubbles: true })); } });
-        })));
-      }
-      if (mine && state.jdc[c.id]) { state.jdw = state.jdw || {};
-        var wi = el("input", { type: "text", class: "jd-why-in", id: "jd-why-in", maxlength: "60", placeholder: "왜 그렇게 골랐어? 한 줄 (안 써도 돼)", "aria-label": "왜 그렇게 골랐는지 한 줄" });
-        wi.value = state.jdw[c.id] || "";
-        wi.addEventListener("input", function () { state.jdw[c.id] = wi.value.slice(0, 60); save(); });
-        wi.addEventListener("focus", function () { window.__jdwF = true; }); wi.addEventListener("blur", function () { window.__jdwF = false; });
-        box.appendChild(el("label", { class: "jd-why-l" }, [el("b", { text: "왜?" }), wi]));
-        if (window.__jdwF) { window.setTimeout(function () { try { wi.focus(); var n = wi.value.length; wi.setSelectionRange(n, n); } catch (e) { /* ignore */ } }, 0); }
-      }
+      if (!mine || !state.jdc[c.id]) {
+        if (mine) { delete state.jd[c.id]; mine = ""; }
+        if (shSolo() && at > 0 && state.jd[L[at - 1].id]) { box.insertBefore(shStrip(L[at - 1], at - 1), box.querySelector(".jd-base")); }
+        box.appendChild(shTrack(card, c, function () { if (shSolo() && at < L.length - 1) { at += 1; state.jdi = at; save(); } paint(); box.dispatchEvent(new CustomEvent("swchange", { bubbles: true })); try { box.scrollIntoView({ block: "start", behavior: uiaReduce() ? "auto" : "smooth" }); } catch (e) { /* ignore */ } }));
+      } else { box.appendChild(el("p", { class: "jd-mine", id: "jd-mine" }, [el("b", { text: SH_K[mine] }), el("span", { text: " · " + SH_S[state.jdc[c.id]] })])); }
       var fxo = fxJdOpen(c, at, L.length);
       if (mine && state.jdc[c.id] && !fxo) { box.appendChild(el("p", { class: "jd-wait", id: "jd-wait", text: "골랐어. 선생님이 막대를 열면 같이 보여." })); }
       if (mine && state.jdc[c.id] && fxo) {
@@ -9088,12 +9598,12 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         box.appendChild(el("div", { class: "jd-say" }, [el("img", { src: "img/d2/mu128.png", alt: "" }), el("p", { text: c.r })]));
       }
       var lastCard = at >= L.length - 1, re = !!set().pre;
+      if (!(mine && state.jdc[c.id])) { return; }
       var nb = el("button", { type: "button", class: "primary", id: "jd-next", disabled: !(mine && state.jdc[c.id] && fxo), text: lastCard ? (re ? "뜻 다시 쓰러 가기" : "이름 지으러 가기") : "다음 사건", onclick: function () {
         if (!lastCard) { at += 1; state.jdi = at; save(); paint(); try { box.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (e) { /* ignore */ } return; }
-        if (onDone) { onDone(); }
+        state.jdEnd = 1; save(); paint(); if (onDone) { onDone(); }
       } });
       box.appendChild(nb);
-      if (nb.disabled && !(mine && state.jdc[c.id])) { box.appendChild(el("p", { class: "jd-why", id: "jd-why", text: !mine ? "같은 종류인지 다른 종류인지 먼저 골라." : "얼마나 확실한지 하나 고르면 켜져." })); }
     }
     box.jdPaint = function () { paint(); fxTtl(); };
     paint();
@@ -9335,10 +9845,10 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   function gdMu(P) {
     var st = state.step, k = setKey, m = document.getElementById("main"), soc = k === "social", pub = k === "public";
     if (m.querySelector("#pre-input")) { return "기회비용 뜻을 아는 대로 한 줄 써."; }
-    if (st === 5) { return "오늘 한 걸 넘겨 보고, 마지막 칸을 써."; }
+    if (st === 5) { return "오늘 한 걸 넘겨 봐. 저장하면 끝이야."; }
     if (st === 4 && isCh(k)) { return chMu(m); }
     if (st === 4 && k !== "opp" && CLS.role === "student" && CLS.T && CLS.T.g && CLS.T.g.r === 2 && !CLS.T.g.res2) { return "대책을 넣은 두 번째 판이야. 다시 한번 몰래 골라."; }
-    if (st === 4) { if (k !== "opp" && Array.prototype.some.call(m.querySelectorAll("h2, h3"), function (h) { return /^첫 판과 두 번째 판|^두 번째 판 결과/.test(h.textContent.trim()); })) { return "대책 판 끝! 두 판을 비교해 봤으면, 아래 ‘내 필기본’으로 가서 오늘 걸 묶어."; } return k === "opp" ? "토요일을 한 번 더 고르고, 셈을 비교해 봐." : "넣고 싶은 대책 하나에 투표해."; }
+    if (st === 4) { if (k !== "opp" && Array.prototype.some.call(m.querySelectorAll("h2, h3"), function (h) { return /^첫 판과 두 번째 판|^두 번째 판 결과/.test(h.textContent.trim()); })) { return "대책 판 끝! 두 판을 비교해 봤으면, 아래 ‘내 필기본’으로 가서 오늘 걸 묶어."; } return k === "opp" ? "토요일을 한 번 더 고르고, 셈을 비교해 봐." : m.querySelector("#ru") ? "숫자를 돌려 봐. 마을이 바로 바뀌어." : "네가 만든 규칙으로 하는 두 번째 판이야."; }
     var T = CLS.role === "student" && CLS.T;
     if (st === 1) {
       if (k === "opp" && m.querySelector("#sat-movie, #sat-go")) {
@@ -9485,7 +9995,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   function gdSame(panel) {
     if (state.step !== 1) { return; }
     var cards = panel.querySelector(".cards"); if (!cards || panel.querySelector("#gd-same")) { return; }
-    var closed = false; try { closed = window.localStorage.getItem("gd-same-x") === "1"; } catch (e) { /* ignore */ }
+    var closed = true; try { closed = window.localStorage.getItem("gd-same-x") !== "0"; } catch (e) { /* ignore */ }
     var box = el("div", { class: "gd-same", id: "gd-same" });
     var chip = el("button", { type: "button", class: "gd-chip", id: "gd-same-open", text: "? 같은 종류란", hidden: closed ? null : "" });
     function set1(x) { closed = x; try { window.localStorage.setItem("gd-same-x", x ? "1" : "0"); } catch (e) { /* ignore */ } box.hidden = x; chip.hidden = !x; }
@@ -9700,7 +10210,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         el("ul", { class: "fx-li" }, ["공장 주인은 반의 1/3. 몇 개 만들지 각자 몰래 정해.", "공장들이 많이 만들수록 강 아래 물고기가 줄어.", "하류 주민의 점수는 남은 물고기에서 나와. 물고기가 얼마나 남을지 예측해."].map(function (t) { return el("li", { text: t }); }))];
     } else if (G.kind === "lighthouse") {
       kids = [tpK("등대 모금 규칙"), el("div", { class: "fx-tab" }, [["내 동전", G.coins + "개"], ["켜지는 선", planPct()], ["켜지면", "모두 +" + G.prize + "점"]].map(function (x) { return el("div", null, [el("span", { text: x[0] }), el("b", { text: x[1] })]); })),
-        el("ul", { class: "fx-li" }, ["몇 개 낼지 각자 몰래 정해. 안 낸 동전은 내 점수로 남아.", "반 전체 동전이 " + planPct() + " 넘게 모이면 등대가 켜져.", "켜지면 안 낸 배에도 똑같이 불빛이 비쳐."].map(function (t) { return el("li", { text: t }); }))];
+        el("ul", { class: "fx-li" }, ["몇 개 낼지 각자 몰래 정해. 안 낸 동전은 내 점수로 남아.", "반 전체 동전이 " + planPct() + " 이상 모이면 등대가 켜져.", "켜지면 안 낸 배에도 똑같이 불빛이 비쳐."].map(function (t) { return el("li", { text: t }); }))];
     } else {
       kids = [tpK(G.title), el("p", { class: "tp-h", text: G.setup || "" }), el("p", { class: "tp-note", text: G.q || "" })];
     }
@@ -9714,7 +10224,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     body.appendChild(tpCard([el("div", { class: "fx-names" }, [el("div", null, [tpK("우리 반 이름"), el("b", { text: nm ? nm.text : "-" })]), el("div", { class: "tb" }, [tpK("교과서 이름"), el("b", { text: SETS[k].term })])]),
       el("div", { class: "fx-q" }, [tpK("나가기 전에 하나만"), el("p", { text: "요즘 본 일 가운데 " + (nm ? nm.text + ", " : "") + "그러니까 ‘" + SETS[k].term + "’ 하나를 떠올려 볼까?" })]),
       el("div", { class: "tp-row" }, [tpRing(all.filter(function (r) { return r.step >= 5; }).length, all.length, 120), el("div", null, [tpK("필기본을 펼친 친구")])])], "tp-tall"));
-    return { body: body, say: "두 사람만 들어 볼까? 들은 이야기는 필기본 마지막 칸에 적어 둬.", go: null, alt: !g.res2 && GAME[k] && GAME[k].kind !== "choice" && g.res1 ? ["대책 판 하기", ["tp-pol"]] : null };
+    return { body: body, say: "두 사람만 들어 볼까? 떠오른 게 있으면 필기본 아래 ‘카드에 한 줄’에 남겨 줘.", go: null, alt: !g.res2 && GAME[k] && GAME[k].kind !== "choice" && g.res1 ? ["대책 판 하기", ["tp-pol"]] : null };
   }
   function fxJoin(code) {
     window.setTimeout(function () {
@@ -9774,7 +10284,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       body.appendChild(H);
       if (st === "start" && T.ruleT0) { body.appendChild(fxRule(k)); }
       else body.appendChild(tpCard([tpK(st === "play" ? "고른 친구" : "들어온 친구"), el("div", { class: "tp-row" }, [tpRing(dn, all.length, 220), tpDots(all, function (r) { return st !== "play" || !!(r.g && r.g.p1 && (r.g.p1.q != null || r.g.p1.pv != null || r.g.p1.c != null || isCh(k) && chDone(k, 1, r.g.p1))); })]),
-        el("p", { class: "tp-note" + (isCh(k) ? " ch-n" : ""), text: st === "play" ? "누가 무엇을 골랐는지는 이 화면에 안 나와. 반의 90%가 고르면 마감해도 돼." : (G.kind === "choice" ? G.q : G.kind === "factory" ? "공장 주인은 반의 1/3(무작위), 나머지는 하류 주민. 각자 몰래 골라." : "모두 동전 " + G.coins + "개씩. 반 전체 동전이 " + planPct() + " 넘게 모이면 등대가 켜져.") }), st === "start" ? fxQr(170) : null], "tp-tall"));
+        el("p", { class: "tp-note" + (isCh(k) ? " ch-n" : ""), text: st === "play" ? "누가 무엇을 골랐는지는 이 화면에 안 나와. 반의 90%가 고르면 마감해도 돼." : (G.kind === "choice" ? G.q : G.kind === "factory" ? "공장 주인은 반의 1/3(무작위), 나머지는 하류 주민. 각자 몰래 골라." : "모두 동전 " + G.coins + "개씩. 반 전체 동전이 " + planPct() + " 이상 모이면 등대가 켜져.") }), st === "start" ? fxQr(170) : null], "tp-tall"));
       say = st === "play" ? "말하지 말고, 각자 몰래 골라. 고른 건 아무에게도 안 보여." : (G.kind === "choice" ? epSay(k, "game") || "정답은 없어. 네가 정말 고를 것 같은 걸 골라 봐." : G.kind === "factory" ? "오늘은 강 위 공장 주인과 강 아래 주민이 돼 볼 거야." : "오늘은 다 같이 동전을 모아 등대를 켜 볼 거야.");
       go = st === "play" ? ["마감하고 결과 보기", ["t-g-close"]] : ["첫 판 시작", ["t-g-start"]];
       alt = st === "play" ? null : (T.ruleT0 ? null : ["규칙 설명 " + (G.kind === "choice" ? Math.max(1, Math.round((G.rules || 60) / 60)) : 2) + "분", ["t-rule-go"]]);
@@ -9793,7 +10303,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         H2 = hero(r1.lit ? "img/lighthouse_on.jpg" : "img/lighthouse_off.jpg", r1.lit ? "등대 켜짐" : "등대 꺼짐 · 동전 " + r1.short + "개 차이", r1.lit);
         var big2 = el("span", { class: "tp-big", text: fresh ? "0" : String(r1.sum) }), bar = el("b"), cap = G.coins * r1.n;
         var gb = el("div", { class: "tp-gbar" }, [bar, (function () { var i = el("i"); i.style.left = (100 * r1.thr / cap) + "%"; i.setAttribute("data-l", "켜지는 선 " + r1.thr); return i; })()]);
-        H2.appendChild(el("div", { class: "tp-meter" }, [tpK("모인 동전"), el("div", { class: "tp-mrow" }, [big2, el("span", { class: "tp-of", text: r1.lit ? "/ " + r1.thr + "개 넘게 모여서 켜졌어" : "/ " + r1.thr + "개가 모여야 켜져" })]), gb]));
+        H2.appendChild(el("div", { class: "tp-meter" }, [tpK("모인 동전"), el("div", { class: "tp-mrow" }, [big2, el("span", { class: "tp-of", text: r1.lit ? "/ " + r1.thr + "개 이상 모여서 켜졌어" : "/ " + r1.thr + "개가 모여야 켜져" })]), gb]));
         bar.style.width = fresh ? "0" : Math.min(100, 100 * r1.sum / cap) + "%";
         if (fresh) { window.setTimeout(function () { tpCount(big2, r1.sum, 1400); bar.style.width = Math.min(100, 100 * r1.sum / cap) + "%"; }, 250); }
         body.appendChild(H2);
@@ -9883,16 +10393,17 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       var sayPre = "우리 반 이름이 정해졌어. 교과서는 뭐라고 부를까?";
       say = flip ? (epOn(k) ? epSay(k, "name") || "우리 반 이야기에서 뜻 한 줄에 맞는 곳은 어디일까?" : k === "public" ? (scLit("public", T) ? "동전 0개 낸 배도 불빛을 봤지? 그게 뜻 한 줄의 어느 부분일까?" : "켜졌다면 동전 안 낸 배도 불빛을 봤을까? 그게 뜻 한 줄의 어느 부분일까?") : "줄어든 물고기 값은 누가 냈을까?") : sayPre;
       if (flip && anim) { var sayPost = say; say = sayPre; window.setTimeout(function () { var n = document.getElementById("tp-say"); if (n && tpSt === "name") { n.textContent = sayPost; } var hk = document.getElementById("tp-nk"); if (hk && tpSt === "name") { hk.textContent = "교과서 이름이 나왔어!"; } }, 120 + term.length * 320 + 700); }
-      go = flip ? (isCh(k) ? ["다시 고르기로", ["t-next-4"]] : ["필기본 열기", ["t-next"]]) : ["눌러서 공개", ["tp-flip"]];
-      alt = flip && tpBtn("t-next-4") ? (isCh(k) ? ["필기본 바로 열기", ["t-next"]] : ["대책 판 지금 하기", ["t-next-4"]]) : null;
+      go = flip ? (isCh(k) ? ["다시 고르기로", ["t-next-4"]] : ruOn(k) && tpBtn("t-next-4") ? ["규칙 만들기로", ["t-next-4"]] : ["필기본 열기", ["t-next"]]) : ["눌러서 공개", ["tp-flip"]];
+      alt = flip && tpBtn("t-next-4") ? (isCh(k) ? ["필기본 바로 열기", ["t-next"]] : ruOn(k) ? ["다음 시간에 하기 (필기본 열기)", ["t-next"]] : ["대책 판 지금 하기", ["t-next-4"]]) : null;
     } else if (st === "policy") {
       if (!g.res1) {
         body.appendChild(tpCard([tpK("대책 판"), el("p", { class: "tp-h", text: "첫 판 결과가 없어. 1단계에서 첫 판을 먼저 해 줘." })], "tp-wide"));
       } else {
         var tl2 = polTally(T), tot2 = Object.keys(tl2).reduce(function (a, x) { return a + tl2[x]; }, 0), showN = !!g.pol, best = g.pol;
-        body.appendChild(el("div", { class: "tp-vote" }, G.pols.map(function (x) {
+        if (ruOn(k) && g.ph === "vote") { body.appendChild(ruGrid(T)); }
+        else if (!(ruOn(k) && g.rule)) { body.appendChild(el("div", { class: "tp-vote" }, G.pols.map(function (x) {
           return el("div", { class: "tp-opt" + (showN && best === x[0] ? " win" : "") }, [el("div", { class: "tp-grow" }, [showN && best === x[0] ? el("span", { class: "tp-k2", text: "가장 많이 고름" }) : null, el("b", null, [document.createTextNode(x[1]), el("small", { text: x[2] || "" })])]), el("span", { class: "tp-n", text: showN ? String(tl2[x[0]] || 0) : (g.ph === "vote" ? "?" : "") })]);
-        })));
+        }))); }
         var cmp = function (res, lab, round) {
           var lit = G.kind === "factory" ? res.fish >= 50 : res.lit, ph = el("div", { class: "tp-ph" }); ph.style.backgroundImage = "url(" + (G.kind === "factory" ? (lit ? "img/river_clean.jpg" : "img/river_dirty.jpg") : (lit ? "img/lighthouse_on.jpg" : "img/lighthouse_off.jpg")) + ")";
           ph.appendChild(el("span", { class: "tp-pill" + (lit ? " lit" : ""), text: lab + (G.kind === "factory" ? " · 남은 물고기 " + res.fish + "마리" : (res.lit ? " · 등대 켜짐" : " · 등대 꺼짐")) }));
@@ -9900,11 +10411,12 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
           var st2 = round === 2 ? resultStory(k, g.res1, res) : { text: "\n\n" + (G.kind === "factory" ? "공장마다 자기 이익표만 보고 정했어. 줄어든 물고기 값은 아무도 내지 않았어." : "각자 고른 만큼 냈어. 켜지면 안 낸 배도 똑같이 비추니까, 조금만 낸 사람이 많았어.") };
           return tpCard([ph, el("div", { class: "tp-cb" }, [el("div", { class: "tp-nums" }, nums.map(function (x) { return el("div", null, [el("b", { text: x[0] }), el("span", { text: x[1] })]); })), st2 ? el("div", { class: "tp-cost", text: String(st2.text).split(/\n\n+/)[1] || String(st2.text) }) : null])], "tp-cmp");
         };
-        body.appendChild(cmp(g.res1, "첫 판", 1));
-        if (g.res2) { body.appendChild(cmp(g.res2, "두 번째 판", 2)); }
+        if (ruOn(k) && g.ph === "vote") { /* 마을들이 화면을 채움 */ } else { body.appendChild(cmp(g.res1, "첫 판", 1)); }
+        if (g.res2) { body.appendChild(cmp(g.res2, "두 번째 판 · " + polLabel(k, g.pol), 2)); }
+        else if (ruOn(k) && g.ph === "vote") { /* 마을들 */ }
         else { body.appendChild(tpCard([tpK(g.ph === "vote" ? "투표한 친구" : g.r === 2 ? "두 번째 판 · 고른 친구" : "두 번째 판"), el("div", { class: "tp-row" }, [tpRing(g.ph === "vote" ? tot2 : g.r === 2 ? gDone(T, 2) : 0, all.length, 190)]), el("p", { class: "tp-note", text: g.ph === "vote" ? "표 수는 투표를 마감하면 열려." : g.r === 2 ? "대책: " + polLabel(k, g.pol) : "대책 하나를 골라 같은 판을 한 번 더 해 볼 거야." })], "tp-cmp")); }
-        say = g.res2 ? "첫 판의 규칙에 대책을 넣었더니 어떻게 됐을까?" : g.ph === "vote" ? "어떤 대책을 넣어 볼까? 각자 하나에 투표해." : g.r === 2 ? "대책을 넣은 두 번째 판이야. 다시 골라 봐." : "첫 판 규칙에 대책을 하나 넣어 보자.";
-        go = g.res2 ? (tpBtn("t-sc-skip") ? ["다리 장면 틀기", ["tp-scene"]] : ["필기본 열기", ["t-next"]]) : g.ph === "vote" ? ["투표 마감", ["t-g-vote-end"]] : g.r === 2 ? ["마감하고 두 판 비교하기", ["t-g-close2"]] : ["대책 투표 열기", ["t-g-vote-s", "t-g-vote"]];
+        say = g.res2 ? "첫 판의 규칙에 대책을 넣었더니 어떻게 됐을까?" : g.ph === "vote" ? (ruOn(k) ? "왜 마을마다 이렇게 달라졌을까? 두 번째 판에 쓸 규칙 하나를 골라 보자." : "어떤 대책을 넣어 볼까? 각자 하나에 투표해.") : g.r === 2 ? "대책을 넣은 두 번째 판이야. 다시 골라 봐." : "첫 판 규칙에 대책을 하나 넣어 보자.";
+        go = g.res2 ? (tpBtn("t-sc-skip") ? ["다리 장면 틀기", ["tp-scene"]] : ["필기본 열기", ["t-next"]]) : g.ph === "vote" ? [ruOn(k) ? "가장 많이 나온 규칙으로" : "투표 마감", ["t-g-vote-end"]] : g.r === 2 ? ["마감하고 두 판 비교하기", ["t-g-close2"]] : [ruOn(k) ? "규칙 만들기 열기" : "대책 투표 열기", ["t-g-vote-s", "t-g-vote"]];
         alt = g.res2 && tpBtn("t-sc-skip") ? ["장면 건너뛰기", ["t-sc-skip"]] : null;
         if (!g.res2 && tpBtn("t-next") && T.open === 5) { go = null; }
       }
@@ -9921,7 +10433,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     } else {
       body.appendChild(hero("img/scene/bridge_s2_dusk_road.jpg", "오늘 정리"));
       body.appendChild(tpCard([tpK("필기본 쓰는 친구"), el("div", { class: "tp-row" }, [tpRing(all.filter(function (r) { return r.step >= 5; }).length, all.length, 200)])], "tp-tall"));
-      say = "오늘 한 걸 넘겨 보고, 마지막 칸을 써.";
+      say = "오늘 한 걸 넘겨 봐. 저장하면 끝이야.";
     }
     return { body: body, say: say, go: go, alt: alt };
   }
@@ -10088,7 +10600,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     }
     undo.addEventListener("click", start);
     done.addEventListener("click", function () {
-      state.fx.done = true; state.fx.ok = F.opts[state.fx.pick] && F.opts[state.fx.pick].ok ? 1 : 0; save(); close();
+      state.fx.done = true; state.fx.ok = F.opts[state.fx.pick] && F.opts[state.fx.pick].ok ? 1 : 0; save(); close(); if (state.step === 3) { clsPush(); var y3 = window.scrollY; window.setTimeout(function () { render(); window.scrollTo(0, y3); }, 320); }
       if (typeof d2Toast === "function") { d2Toast("고친 이야기를 필기본 1번 칸에 붙였어"); }
       window.setTimeout(function () { render(); }, 320);
     });
@@ -10189,7 +10701,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   function lbdCfgOf(T) {
     var c = (T && T.lbd) || {}, all = (LBD_DIALS[T && T.set || setKey] || []).map(function (x) { return x[0]; });
     var d = Array.isArray(c.d) ? c.d.filter(function (k) { return all.indexOf(k) >= 0; }) : all;
-    return { lab: c.lab !== false && !!(LBD[T && T.set || setKey] || {}).lab, ws: c.ws !== false, d: d.length ? d : all, min: [2, 3, 5].indexOf(c.min) >= 0 ? c.min : 3 };
+    return { lab: (ruOn(T && T.set || setKey) ? c.lab === true : c.lab !== false) && !!(LBD[T && T.set || setKey] || {}).lab, ws: c.ws !== false, d: d.length ? d : all, min: [2, 3, 5].indexOf(c.min) >= 0 ? c.min : 3 };
   }
   function lbdCfg() { return lbdCfgOf(CLS.role === "student" && CLS.T ? CLS.T : { set: setKey }); }
   function lbdCfgKey() { return JSON.stringify(lbdCfg()); }
@@ -10514,6 +11026,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     add(pg, "p", "lbd-rep-k", "물빛동 · 오늘 수업 한 장 · 선생님용");
     add(pg, "h2", "", (S.term ? S.term + " 차시" : "오늘 수업") + " · 반 코드 " + (CLS.code || "-") + " · " + ds);
     add(pg, "p", "lbd-rep-m", "들어온 학생 " + n + "명 · 학생 이름 없이 모은 기록이에요. 앱은 채점하지 않아요. 아래 '다시 볼 곳'은 숫자만 보고 고른 후보이고, 무엇을 다룰지는 선생님이 정해요.");
+    try { pg.appendChild(twReport()); } catch (e) { /* ignore */ }
     var hints = [];
     // 1) 게임 결과
     try {
@@ -10811,7 +11324,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   function myRec() {
     var picks = Object.keys(state.picks).filter(function (k) { return state.picks[k]; });
     var checks = Object.keys(state.checks).filter(function (k) { return state.checks[k]; }).map(Number);
-    return { sid: CLS.sid, nick: clip(CLS.nick, 12), set: setKey, step: state.step, picks: picks, cd: clip(state.cd || "", 40), name: clip(state.name.trim(), 24), def: clip(state.def.trim(), 160), checks: checks, vote: state.vote || "", jd: state.jd || {}, jdc: state.jdc || {}, gp: state.g && state.g.gp != null ? String(state.g.gp).slice(0, 2) : "", av: avGet(), pre: set().pre && state.preDone ? clip((state.pre || "").trim(), 160) : "", pd: !!state.preDone, lbd: lbdRec(), cmp: !!(state.compare || "").trim(), g: state.g ? { p1: state.g.p1 || null, p2: state.g.p2 || null, pol: state.g.pol || "" } : null, sat: state.g && state.g.sat && state.g.sat.done ? { g: state.g.sat.group || "", g2: state.g.sat.group2 || "" } : null, mix: classMix() ? (function () { var m = mixLoad(); return { tags: m.tags, pols: m.pols }; })() : null };
+    return { sid: CLS.sid, nick: clip(CLS.nick, 12), set: setKey, step: state.step, picks: picks, cd: clip(state.cd || "", 40), name: clip(state.name.trim(), 24), def: clip(state.def.trim(), 160), checks: checks, vote: state.vote || "", jd: state.jd || {}, jdc: state.jdc || {}, gp: state.g && state.g.gp != null ? String(state.g.gp).slice(0, 2) : "", av: avGet(), pre: set().pre && state.preDone ? clip((state.pre || "").trim(), 160) : "", pd: !!state.preDone, lbd: lbdRec(), cmp: !!(state.compare || "").trim() || !!(state.fx && state.fx.done) || (state.mine || "").trim().length > 3, g: state.g ? { p1: state.g.p1 || null, p2: state.g.p2 || null, pol: state.g.pol || "", rule: state.g.rule || null, team: state.g.team || 0 } : null, sat: state.g && state.g.sat && state.g.sat.done ? { g: state.g.sat.group || "", g2: state.g.sat.group2 || "" } : null, mix: classMix() ? (function () { var m = mixLoad(); return { tags: m.tags, pols: m.pols }; })() : null };
   }
   var pushTimer = null;
   function clsPush() {
@@ -10831,7 +11344,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       return;
     }
     var first = !CLS.T, prevOpen = CLS.T ? CLS.T.open : 0, prevMix = CLS.T ? String(!!CLS.T.mix) + !!CLS.T.mixShow + (CLS.T.mixSets || "") : "";
-    var gk = function (x) { var g = x && x.g || {}; return [x && x.set, g.r, g.ph, g.pol, !!g.res1, !!g.res2, g.roles ? Object.keys(g.roles).length : 0].join("|"); }, prevG = gk(CLS.T), prevPh = CLS.T && CLS.T.g ? CLS.T.g.ph : "";
+    var gk = function (x) { var g = x && x.g || {}; return [x && x.set, g.r, g.ph, g.pol, g.rule ? ruKey(g.rule) : "", !!g.res1, !!g.res2, g.roles ? Object.keys(g.roles).length : 0].join("|"); }, prevG = gk(CLS.T), prevPh = CLS.T && CLS.T.g ? CLS.T.g.ph : "";
     planTake(T);
     CLS.T = T;
     if (T.set !== setKey) { save(); setKey = T.set; state = load(setKey); first = true; }
@@ -11076,7 +11589,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     "오른쪽 폰이 학생 한 명의 화면이야. ‘첫 판 시작’을 누르면 폰에서 등대 모금함에 낼 동전을 고를 수 있어. 시연용 학생 24명도 같이 골라.",
     "폰에서 이름을 지어 보고, 여기서 ‘이 이름들로 투표 시작’을 누르면 폰에 투표가 떠.",
     "교과서 이름이 나와. 학생 폰에선 아까 판정한 사건 카드를 다시 보고, 내 이름과 교과서 이름을 비교해.",
-    "대책 판이야. 투표를 열면 폰에 대책이 뜨고, 고른 대책으로 두 번째 판을 해.",
+    "규칙 만들기야. 열면 폰에서 세금을 몇 개로 할지 돌려 볼 수 있고, 모둠마다 달라진 마을이 여기에 떠. 마을 하나를 누르면 그 규칙으로 두 번째 판을 해.",
     "학생 폰에서 ‘내 필기본’으로 넘어가면, 우리 반 숫자와 방금 쓴 답이 들어간 필기본이 생기고 PDF로 저장할 수 있어."
   ];
   /* "자동으로 보기": about a minute of the whole lesson, the teacher steps opening by themselves and the
@@ -11087,7 +11600,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
     "1단계 · 모두 동전 10개씩. 등대 모금함에 몇 개 낼지 몰래 골라. 반 전체의 70%가 모이면 등대가 켜져. 결과는 우리 반 숫자가 들어간 사연이 되고, 학생은 그 사연과 속이 같은 다른 동네 사연을 묶어.",
     "2단계 · 우리 반 이야기를 한 곳씩 바꾼 사건 카드가 같은 종류인지 판정하고, 이 묶음에 이름을 지어. 이름이 모이면 투표로 ‘우리 반 이름’을 정해.",
     "3단계 · 이제야 교과서 이름이 나와. 내가 지은 이름과 교과서 이름을 비교해.",
-    "4단계 · 대책 판. 반이 고른 대책(정부가 직접 공급)으로 두 번째 판을 하고 첫 판과 비교해.",
+    "4단계 · 규칙 만들기. 폰에서 세금을 돌리면 모둠마다 등대가 켜진 마을과 꺼진 마을이 떠. 선생님이 하나를 골라 두 번째 판을 해.",
     "5단계 · 학생마다 우리 반 숫자와 자기 답이 들어간 필기본이 생겨. PDF로 저장해."
   ];
   function phone(msg) { try { var f = document.querySelector("#demo-phone iframe"); if (f && f.contentWindow) { f.contentWindow.postMessage({ nc: msg }, "*"); } } catch (e) { /* ignore */ } }
@@ -11114,9 +11627,9 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       }],
       [33500, function () { tSet({ open: 3 }); phone("s3"); }],
       [39500, function () { tSet({ open: 4 }); autoGame("vote"); phone("v4"); }],
-      [44500, function () { autoGame("policy"); }],
-      [51000, function () { tSet({ open: 5 }); phone("s5"); }],
-      [57500, function () { autoOn = false; autoDone = true; renderTeacherScreen(); }]
+      [48500, function () { if (ruOn(teach.T.set) && teach.T.g) { teach.T.g.rule = { t: "tax", v: 7 }; teach.T.g.pol = "tax"; planSync(); } autoGame("policy"); }],
+      [55500, function () { tSet({ open: 5 }); phone("s5"); }],
+      [61000, function () { autoOn = false; autoDone = true; renderTeacherScreen(); }]
     ];
     plan.forEach(function (p) { autoTimers.push(window.setTimeout(function () { if (teach && CLS.demo) { p[1](); } }, p[0])); });
     renderTeacherScreen();
@@ -11151,7 +11664,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       window.setTimeout(function () { var w = document.querySelectorAll(".card.ours .story .w")[6]; if (w) { scrollTo(w); w.click(); } }, 4600);
       real.forEach(function (c, i) { window.setTimeout(function () { var b = document.getElementById("pick-" + c.id); if (b && b.getAttribute("aria-pressed") !== "true") { scrollTo(b); b.click(); } }, 600 + i * 1300); });
     } else if (cue === "s2") {
-      goWhen(2, function () { if (document.getElementById("jd-box")) { (function jn(k) { var y = document.getElementById(k % 2 ? "jd-n" : "jd-y"), nx = document.getElementById("jd-next"); if (!nx) { return; } if (y && !y.disabled) { scrollTo(y); y.click(); window.setTimeout(function () { var c = document.getElementById("jdc-s"); if (c) { c.click(); } window.setTimeout(function () { jn(k); }, 700); }, 500); return; } var last = /가기/.test(nx.textContent); nx.click(); if (!last && k < 6) { window.setTimeout(function () { jn(k + 1); }, 500); return; } window.setTimeout(function () { typeInto("name-input", s.demo && s.demo.names ? s.demo.names[1] : "이름", function () { typeInto("def-input", s.demo && s.demo.defs ? s.demo.defs[0] : ""); }); }, 500); })(0); return; } window.setTimeout(function () { var b = document.getElementById("sw-0"); if (b) { scrollTo(b); b.click(); } window.setTimeout(function () { var k = 0, L = document.querySelectorAll(".sw-row .sw").length;
+      goWhen(2, function () { if (document.getElementById("jd-box")) { (function jn(k) { var y = document.getElementById(k % 2 ? "jdz-n-s" : "jdz-y-s"), nx = document.getElementById("jd-next"); if (y) { scrollTo(y); y.click(); window.setTimeout(function () { jn(k + 1); }, 1500); return; } if (!nx) { return; } if (nx.disabled) { return; } var last = /가기/.test(nx.textContent); nx.click(); if (!last && k < 6) { window.setTimeout(function () { jn(k + 1); }, 500); return; } window.setTimeout(function () { typeInto("name-input", s.demo && s.demo.names ? s.demo.names[1] : "이름", function () { typeInto("def-input", s.demo && s.demo.defs ? s.demo.defs[0] : ""); }); }, 500); })(0); return; } window.setTimeout(function () { var b = document.getElementById("sw-0"); if (b) { scrollTo(b); b.click(); } window.setTimeout(function () { var k = 0, L = document.querySelectorAll(".sw-row .sw").length;
         (function nx() { var n = document.getElementById("sw-n"); if (n) { scrollTo(n); n.click(); } k++;
           if (k < L) { window.setTimeout(function () { var bb = document.getElementById("sw-" + k); if (bb) { bb.click(); } window.setTimeout(nx, 250); }, 200); return; }
           window.setTimeout(function () { typeInto("name-input", s.demo && s.demo.names ? s.demo.names[1] : "이름", function () { typeInto("def-input", s.demo && s.demo.defs ? s.demo.defs[0] : ""); }); }, 400); })(); }, 1000); }, 300); });
@@ -11163,6 +11676,8 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       goWhen(4, function () { window.setTimeout(function () { var c2 = document.getElementById("cmp-2"); if (c2) { scrollTo(c2); c2.click(); } window.setTimeout(function () { typeInto("compare-input", "누가 영향을 받는지"); }, 500); }, 1500); });
     } else if (cue === "g1") {
       (function tryPick(n) { var b = document.getElementById("g-c3"); if (b) { scrollTo(b); window.setTimeout(function () { b.click(); }, 900); } else if (n < 30) { window.setTimeout(function () { tryPick(n + 1); }, 200); } })(0);
+    } else if (cue === "v4" && ruOn(setKey)) {
+      (function tryRu(n) { var b = document.getElementById("ru-p"); if (b) { scrollTo(document.getElementById("ru-dial")); for (var i = 0; i < 6; i += 1) { window.setTimeout(function () { var q = document.getElementById("ru-p"); if (q) { q.click(); } }, 1300 + i * 650); } } else if (n < 30) { window.setTimeout(function () { tryRu(n + 1); }, 200); } })(0);
     } else if (cue === "v4") {
       (function tryPol(n) { var b = document.getElementById("pol-tax"); if (b) { scrollTo(b); window.setTimeout(function () { b.click(); }, 900); } else if (n < 30) { window.setTimeout(function () { tryPol(n + 1); }, 200); } })(0);
     } else if (cue === "s5") {
@@ -11330,7 +11845,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
   function resSave(key, g) { try { window.localStorage.setItem(RES_KEY + key, JSON.stringify({ res1: g.res1, res2: g.res2 || null, at: Date.now() })); } catch (e) { /* ignore */ } }
   function resLoad(key) { try { var x = JSON.parse(window.localStorage.getItem(RES_KEY + key) || "null"); return x && x.res1 ? x : null; } catch (e) { return null; } }
   function fmtT(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ":" + ("0" + sec % 60).slice(-2); }
-  function gLimit(T) { var G = GAME[T.set], g = T.g || {}; if (g.ph === "vote") { return G.vote; } return g.r === 2 ? (g.short ? 60 : G.limit2 || (G.round2 || {}).limit || 120) : G.limit; }
+  function gLimit(T) { var G = GAME[T.set], g = T.g || {}; if (g.ph === "vote") { return ruOn(T.set) ? 120 : G.vote; } return g.r === 2 ? (g.short ? 60 : G.limit2 || (G.round2 || {}).limit || 120) : G.limit; }
   window.setInterval(function () {
     var n = document.getElementById("t-timer"); if (!n || !teach || !teach.T.g || !teach.T.g.t0) { return; }
     var e = (Date.now() - teach.T.g.t0) / 1000, lim = gLimit(teach.T);
@@ -11499,6 +12014,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         return el("div", { class: "brow" }, [el("span", { class: "who", text: x[1] + " · " + x[2] }), el("div", { class: "track" }, [(function () { var f = el("div", { class: "fill" }); f.style.width = p + "%"; return f; })()]), el("span", { class: "v", text: p + "%" })]);
       })));
       live.appendChild(el("div", { class: "t-row" }, [el("button", { type: "button", class: "primary", id: "t-g-vote-end", text: "투표 마감하고 두 번째 판 열기", onclick: function () {
+        if (ruOn(T.set)) { ruStart(ruTop(T)); return; }
         var best = G.pols[0][0]; G.pols.forEach(function (x) { if ((tl[x[0]] || 0) > (tl[best] || 0)) { best = x[0]; } });
         var ng = Object.assign({}, g, { r: 2, ph: "pick", pol: best, t0: Date.now() });
         tSet({ g: ng });
@@ -11547,13 +12063,14 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       var isF = !!(g.roles || {})[r.sid], prev = r.g.p1 || {};
       if (G.kind === "factory") {
         if (isF) {
-          var q = g.r === 1 ? fromDist(VILLAGE.factory, Math.random) : g.pol === "fine" ? fromDist(VILLAGE.factoryFine, Math.random) : g.pol === "cap" ? Math.min(prev.q || 3, GAME.social.cap) : (prev.q || 4);
+          var q = g.r === 1 ? fromDist(VILLAGE.factory, Math.random) : g.pol === "fine" ? Math.min(5, ruQ(prev.q || 3, { t: "fine", v: GAME.social.fine }) + (Math.random() < 0.18 ? 1 : 0)) : g.pol === "cap" ? Math.min(prev.q || 3, GAME.social.cap) : (prev.q || 4);
           r.g["p" + g.r] = { q: q };
         } else { r.g["p" + g.r] = { pv: predMid(Math.floor(Math.random() * 4)) }; }
       } else if (g.r === 2 && g.pol === "tax") { r.g.p2 = { c: GAME[T.set].tax, lp: Math.random() < 0.7 ? "y" : "n", sp: Math.random() < 0.5 ? 2 : Math.floor(Math.random() * 4) }; }
       else { r.g["p" + g.r] = { c: g.r === 1 ? fromDist(VILLAGE.lighthouse, Math.random) : Math.min(10, (prev.c || 0) + Math.floor(Math.random() * 3)) }; }
     }
     if (G.kind === "choice" && T.open >= 4 && !G.round2 && !r.g.p2) { r.g.p2 = { k: chDraw(chSpec(T.set, 1), null, Math.random), l: 2 }; }
+    if (g.ph === "vote" && !r.g.pol && ruOn(T.set)) { r.g.team = 1 + (parseInt(String(r.sid).replace(/\D/g, "") || String(teach.bots.indexOf(bot)), 10) || 0) % 6; var bm = teach.bots.filter(function (b) { return b.rec && b.rec.g && b.rec.g.team === r.g.team && b.rec.g.rule; })[0]; r.g.rule = CLS.demo && r.g.team === 1 && T.set === "public" ? { t: "tax", v: 7 } : bm && Math.random() < 0.75 ? bm.rec.g.rule : ruBot(T.set, Math.random); r.g.pol = r.g.rule.t; }
     if (g.ph === "vote" && !r.g.pol) { var P = G.pols; r.g.pol = P[Math.random() < 0.55 ? 0 : Math.floor(Math.random() * P.length)][0]; }
   }
   /* sanitize what a student sends about the game */
@@ -11572,6 +12089,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
       out["p" + r] = o;
     });
     if (typeof x.pol === "string" && /^(fine|cap|none|tax|again)$/.test(x.pol)) { out.pol = x.pol; }
+    var ru1 = ruClean(x.rule); if (ru1) { out.rule = ru1; } if (/^[1-8]$/.test(String(x.team))) { out.team = Number(x.team); }
     return out;
   }
   function cleanSat(x) {
@@ -11767,7 +12285,7 @@ html.mk-wait body>*:not(.d2-over):not(.d2-toast){visibility:hidden}
         : isCh(T.set) ? [el("button", { type: "button", class: "primary", id: "t-next-4", text: "4단계 ‘다시 고르기’ 열기", onclick: function () { tSet({ open: 4 }); } }),
            el("button", { type: "button", class: "ghost", id: "t-next", text: "시간이 없으면: 필기본 바로 열기", onclick: function () { tSet({ open: 5 }); } })]
         : [el("button", { type: "button", class: "primary", id: "t-next", text: "대책 판은 다음 시간에 · 필기본 열기", onclick: function () { tSet({ open: 5 }); } }),
-           el("button", { type: "button", class: "ghost", id: "t-next-4", text: "시간이 15분 넘게 남았으면: 대책 판 지금 하기", onclick: function () { tSet({ open: 4 }); } })]));
+           el("button", { type: "button", class: "ghost", id: "t-next-4", text: ruOn(teach.T.set) ? "규칙 만들기 (5분쯤 더)" : "시간이 15분 넘게 남았으면: 대책 판 지금 하기", onclick: function () { tSet({ open: 4 }); } })]));
     } else if (T.open === 4) {
       scTeachMeet(live, T);
       var owns = gameTeacher(live, all, T, 4);
