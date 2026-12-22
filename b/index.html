@@ -3006,6 +3006,13 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
 /* 12-22 다듬기: 오늘 수업 한 장, 화면에서 볼 때만 글자를 키움(인쇄 크기는 그대로) */
 @media screen{.lbd-rep .lbd-rep-pg{font-size:16px}.lbd-rep .lbd-rep-pg h2{font-size:24px}.lbd-rep .lbd-rep-pg h3{font-size:17px;margin-top:22px;padding:5px 10px}.lbd-rep .lbd-rep-m,.lbd-rep .lbd-rep-tb,.lbd-rep .tw-2 figcaption{font-size:15px}.lbd-rep .lbd-rep-tb th,.lbd-rep .lbd-rep-tb td{padding:7px 8px}.lbd-rep .tw-tb th:first-child{width:21%;word-break:keep-all}}
 
+/* 12-23: 교사 큰 단추가 막힌 까닭 */
+body.tp-on.tp-tools-x>#d2-toast#d2-toast{display:block!important}.d2-toast.tp-why{top:auto;bottom:150px;font-size:20px;line-height:1.45;white-space:normal;width:max-content;max-width:min(720px,90vw);padding:16px 24px;border-radius:16px;word-break:keep-all}
+/* 12-23: 필기본 손글씨 색이 전부 파랑으로 덮여 '빨강 = 꼭 기억' 안내와 어긋나던 것 되돌림 */
+body.ui-d2:not(.teach) .hand.c-red{color:var(--paper-red)}body.ui-d2:not(.teach) .hand.c-amber{color:var(--paper-amber)}body.ui-d2:not(.teach) .hand.c-gray{color:var(--paper-gray)}body.ui-d2:not(.teach) .hand.c-pen{color:var(--pen)}
+/* 12-23: 아이폰에서 필기본 맨 아래에 빈 모눈이 한 화면 남던 것. 숨긴 인쇄 모양이 자리를 차지하지 않게 */
+.pg-wrap.pg-off{height:0!important}
+
 </style>
 
 <div class="wrap">
@@ -5712,7 +5719,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
         el("button", { type: "button", class: state.deal.log.length > 1 ? "primary" : "ghost", id: "deal-end", text: "필기본으로", onclick: close })]);
       end.appendChild(more); o.appendChild(end);
     }
-    var intro = el("div", { class: "dl-end dl-in" }, [town.cloneNode(true), el("h2", { text: "짝이랑 흥정하기" }), el("p", { text: "폰을 둘 사이에 놓고 마주 앉아. 아래쪽은 공장 주인, 위쪽은 강 아래 주민이야." }), el("p", { text: "몇 개를 만들지, 물고기값을 얼마로 할지 말로 정해. 둘 다 ‘좋아’를 눌러야 약속이 돼." }), el("p", { class: "dl-sm", text: "혼자면 두 자리를 다 맡아 봐." }),
+    var intro = el("div", { class: "dl-end dl-in" }, [town.cloneNode(true), el("h2", { text: "짝이랑 흥정하기" }), el("p", { text: "폰을 둘 사이에 놓고 마주 앉아. 아래쪽은 공장 주인, 위쪽은 강 아래 주민이야." }), el("p", { text: "몇 개를 만들지, 물고기값을 얼마로 할지 말로 정해. 둘 다 단추를 눌러야 약속이 돼." }), el("p", { class: "dl-sm", text: "혼자면 두 자리를 다 맡아 봐." }),
       el("button", { type: "button", class: "primary", id: "deal-go", text: "흥정 시작", onclick: function () { intro.remove(); } }), el("button", { type: "button", class: "ghost", id: "deal-x0", text: "다음에 하기", onclick: close })]);
     o.appendChild(board); o.appendChild(intro); draw(); intro.querySelector(".hi").style.opacity = "1"; intro.querySelector(".ru-cap").remove(); intro.querySelector(".ru-fs").remove();
   }
@@ -10495,8 +10502,10 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     else { n.textContent = ""; }
     if (!tpTimer) { tpTimer = window.setInterval(function () { if (CLS.role !== "teacher") { window.clearInterval(tpTimer); tpTimer = null; return; } tpTick(); }, 1000); }
   }
+  function tpWhy(t) { d2Toast(t); var o = document.getElementById("d2-toast"); if (o) { o.classList.add("tp-why"); window.clearTimeout(o._t); o._t = window.setTimeout(function () { o.classList.remove("on"); }, 6000); } }
   function tpAct(ids) {
-    var T = teach.T;
+    var T = teach.T, bl = document.getElementById(ids[0]);
+    if (bl && bl.disabled && (ids[0] === "t-g-start" || ids[0] === "t-vote")) { tpWhy(ids[0] === "t-g-start" ? "학생이 2명부터 시작할 수 있어. 혼자 둘러보는 중이면 아래 ‘선생님 도구’에서 시연용 학생 24명을 넣어." : "이름이 두 개는 나와야 투표할 수 있어. 하나뿐이면 옆 단추 ‘진짜 이름 열기’로 넘어가."); return; }
     if (ids[0] === "tp-two") { tSet({ jd: Object.assign({}, T.jd || {}, { n: 2, asked: true }) }); return; }
     if (ids[0] === "tp-flip") { tpFlip[T.set + CLS.code] = 1; tpLast = ""; tpRender(); tSet({ flip: T.set }); return; }
     if (ids[0] === "tp-pol") { tSet({ open: 4 }); return; }
