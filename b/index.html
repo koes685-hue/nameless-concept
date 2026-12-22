@@ -2914,7 +2914,7 @@ body[data-step="4"].ui-d2:not(.teach) #main #scene-meet{display:none!important}
 /* b-d12 규칙 만들기 */
 .ru-town{position:relative;overflow:hidden;border-radius:18px;background:#1E2C55;aspect-ratio:16/9}
 .ru-town.public{aspect-ratio:16/9}
-.ru-town i{position:absolute;inset:0;background:center/cover no-repeat}.ru-town i.hi{transition:opacity .45s ease-out}
+.ru-town i{position:absolute;inset:0;background:center/cover no-repeat}.ru-town i.hi{transition:opacity .3s ease-out}
 .ru-town.public i{background-position:50% 62%}
 .ru-cap{position:absolute;left:12px;top:12px;padding:6px 13px;border-radius:999px;background:#161B2E;color:#fff;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
 .ru-types{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:14px 0 0}
@@ -2922,7 +2922,7 @@ body[data-step="4"].ui-d2:not(.teach) #main #scene-meet{display:none!important}
 .ru-types button[aria-pressed=true]{background:#161B2E;border-color:#161B2E;color:#fff}
 .ru-dial{margin:14px 0 6px;min-height:104px}
 .ru-say{margin:0 0 6px;font-size:16px;font-weight:700;display:flex;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap}
-.ru-v{font-size:44px;font-weight:900;line-height:1;min-width:1.3em;text-align:center;font-variant-numeric:tabular-nums;color:#3A679F}
+.ru-v{font-size:44px;font-weight:900;line-height:1;min-width:1.15em;text-align:right;font-variant-numeric:tabular-nums;color:#3A679F}
 .ru-non{margin:26px 0;text-align:center;font-size:16px;font-weight:700}
 .ru-row{display:grid;grid-template-columns:48px 1fr 48px;gap:12px;align-items:center}
 .ru-pm{appearance:none;width:48px;height:48px;border-radius:50%;border:1.5px solid #161B2E;background:#fff;color:#161B2E;font-size:24px;font-weight:800;line-height:1;cursor:pointer}
@@ -2935,43 +2935,49 @@ body[data-step="4"].ui-d2:not(.teach) #main #scene-meet{display:none!important}
 .ru-g .tr{position:relative;height:12px;border-radius:99px;background:#E6EAF0}.ru-g .tr b{display:block;height:100%;border-radius:99px;background:#3E8580;transition:width .35s ease-out}
 .ru-g .tr i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#161B2E}
 .ru-g em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
-.ru-tick,.ru-note{margin:6px 0 0;font-size:14px;color:#596071;line-height:1.5}
-.ru-best{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#EEF3F8;font-size:15px;font-weight:700}
-.ru-team{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:0 0 12px;font-size:15px;font-weight:700}
-.ru-team span{grid-column:1/-1}.ru-team button{appearance:none;width:100%;padding:0;height:40px;border-radius:10px;border:1.5px solid #D5DAE2;background:#fff;font:inherit;font-weight:800;color:#161B2E;cursor:pointer}
+.ru-tick,.ru-note{margin:6px 0 0;font-size:15px;color:#596071;line-height:1.5;text-wrap:pretty}
+.ru-best{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#EEF3F8;font-size:15px;line-height:1.45}.ru-best b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.ru-team{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:0 0 12px;font-size:15px;font-weight:700}
+.ru-team span{grid-column:1/-1}.ru-team button{appearance:none;width:100%;padding:0;height:48px;border-radius:10px;border:1.5px solid #D5DAE2;background:#fff;font:inherit;font-weight:800;color:#161B2E;cursor:pointer}
 .ru-team button[aria-pressed=true]{background:#161B2E;color:#fff;border-color:#161B2E}
 .ru-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;width:100%;grid-column:1/-1;align-content:start}
 .ru-v1{appearance:none;border:2px solid #D5DAE2;border-radius:20px;background:#fff;padding:0;overflow:hidden;text-align:left;font-family:inherit;color:#161B2E;cursor:pointer}
-.ru-v1:not(:disabled):hover{border-color:#161B2E}.ru-v1:disabled{cursor:default;opacity:1}
+@media (hover:hover){.ru-v1:not(:disabled):hover{border-color:#161B2E}}.ru-v1:disabled{cursor:default;opacity:1}
 .ru-v1 .ru-town{border-radius:0}.ru-v1 .ru-cap{font-size:20px}
 .ru-l{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;padding:12px 16px 14px}.ru-l b{font-size:18px;color:#596071}.ru-l strong{font-size:24px;font-weight:900}.ru-l em{font-style:normal;margin-left:auto;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .ru-none{grid-column:1/-1;font-size:24px;font-weight:700;text-align:center;padding:60px 0}
 
 .ru-grid.n1{grid-template-columns:minmax(0,760px)}.ru-grid.n2,.ru-grid.n4{grid-template-columns:repeat(2,1fr)}.ru-grid.n3,.ru-grid.n5,.ru-grid.n6{grid-template-columns:repeat(3,1fr)}.ru-grid.n7,.ru-grid.n8{grid-template-columns:repeat(4,1fr)}
 .ru-grid .ru-town{aspect-ratio:auto;height:clamp(110px,calc((100vh - 450px)/2),340px)}.ru-grid.n1 .ru-town,.ru-grid.n2 .ru-town,.ru-grid.n3 .ru-town{height:clamp(180px,calc(100vh - 420px),460px)}
-.ru-grid .ru-v1{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.ru-grid .ru-l{white-space:nowrap}.ru-grid.n7 .ru-l,.ru-grid.n8 .ru-l{padding:10px 12px 12px;gap:8px}.ru-grid.n7 .ru-l b,.ru-grid.n8 .ru-l b{font-size:15px}.ru-grid.n7 .ru-l strong,.ru-grid.n8 .ru-l strong{font-size:19px}.ru-grid.n7 .ru-l em,.ru-grid.n8 .ru-l em{font-size:14px}
+.ru-grid .ru-v1{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.ru-grid .ru-l{white-space:nowrap}.ru-grid.n7 .ru-l,.ru-grid.n8 .ru-l{padding:8px 12px 10px;gap:0 8px}.ru-grid.n7 .ru-l b,.ru-grid.n8 .ru-l b{font-size:18px}.ru-grid.n7 .ru-l strong,.ru-grid.n8 .ru-l strong{font-size:21px}.ru-grid.n7 .ru-l em,.ru-grid.n8 .ru-l em{font-size:18px;flex-basis:100%;margin:0}.ru-grid.n7 .ru-town,.ru-grid.n8 .ru-town{height:clamp(96px,calc((100vh - 500px)/2),340px)}
 body.demo .ru-grid.n7 .ru-town,body.demo .ru-grid.n8 .ru-town{height:clamp(110px,calc((100vh - 520px)/2),300px)}
 .ru-fs{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:3px;padding:5px 9px;border-radius:999px;background:rgba(22,27,46,.82);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box}.ru-fs[hidden]{display:none}
 .ru-fs b{flex:0 1 auto;width:20px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M1 1.5 5.5 5C8 1.5 14 .3 19 6 14 11.7 8 10.5 5.5 7L1 10.5 2.6 6z' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.2;transition:opacity .3s}.ru-fs b.on{opacity:1}
 .ru-grid .ru-cap{font-size:24px}
-@media (prefers-reduced-motion:reduce){.ru-town i.hi,.ru-g .tr b{transition:none}}
+/* 12-22 다듬기: 누르면 눌린 느낌, 끝에 닿으면 흐리게, 좁은 폰은 모둠 단추 두 줄 */
+.ru-types button,.ru-team button,.ru-pm,.dl-st button,.dl-ok,.dl-yn button,.dl-x,.ru-v1{transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.ru-types button:active,.ru-team button:active,.ru-pm:active,.dl-st button:active,.dl-yn button:active{transform:scale(.95)}.dl-ok:active,.ru-v1:not(:disabled):active{transform:scale(.98)}
+.ru-pm[aria-disabled=true],.dl-st button[aria-disabled=true]{opacity:.3}
+@media (max-width:374px){.ru-team{grid-template-columns:repeat(4,1fr);gap:6px}}
+@media (max-width:1100px){.ru-grid.n7,.ru-grid.n8{gap:10px}.ru-grid.n7 .ru-cap,.ru-grid.n8 .ru-cap{font-size:20px;left:8px;top:8px}.ru-grid.n7 .ru-town,.ru-grid.n8 .ru-town{height:clamp(84px,calc((100vh - 510px)/2),340px)}}
+@media (prefers-reduced-motion:reduce){.ru-types button,.ru-team button,.ru-pm,.dl-st button,.dl-ok,.dl-yn button,.dl-x,.ru-v1{transition:none}.ru-town i.hi,.ru-g .tr b{transition:none}}
 
 /* b-d12 흥정 */
 .deal{background:#EEEFF3!important;overflow:hidden}
-.dl-board{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;max-width:560px;margin:0 auto}
+.dl-board{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-rows:1fr auto 1fr;max-width:560px;margin:0 auto}
 .dl-side{padding:18px 20px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:12px;color:#161B2E}
-.deal .dl-side.r{transform:rotate(180deg);background:#DCE9F4!important}.deal .dl-side.f{background:#E3E4E8!important}
+.deal .dl-side.r{transform:rotate(180deg);padding-bottom:max(16px,env(safe-area-inset-top));background:#DCE9F4!important}.deal .dl-side.f{background:#E3E4E8!important}
 .dl-side h3{margin:0;font-size:20px;font-weight:900}
 .dl-row{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:end}
-.dl-st>span,.dl-me>span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.dl-st>span,.dl-me>span{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
 .dl-st>div{display:flex;align-items:center;gap:8px}.dl-st b{min-width:58px;text-align:center;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}
 .dl-st button{appearance:none;width:48px;height:48px;border-radius:50%;border:2px solid #161B2E;background:#fff;color:#161B2E;font-size:24px;font-weight:800;line-height:1;cursor:pointer}
-.dl-me{text-align:right}.dl-pt{display:block;font-size:34px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.dl-pt.up{color:#1F7A55}.dl-me small{font-size:14px;font-weight:700;color:#4A5160}
+.dl-me{text-align:right}.dl-pt{display:block;font-size:34px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}.dl-pt.up{color:#1F7A55}.dl-me small{font-size:15px;font-weight:700;color:#4A5160}
 .dl-ok{appearance:none;min-height:54px;border-radius:16px;border:2px solid #161B2E;background:#fff;color:#161B2E;font:inherit;font-size:18px;font-weight:800;cursor:pointer}.dl-ok[aria-pressed=true]{background:#161B2E;color:#fff}
 .dl-mid{position:relative}.dl-mid .ru-town{border-radius:0;aspect-ratio:auto;height:clamp(120px,21vh,190px)}.dl-mid .ru-cap{top:auto;bottom:10px}
 .dl-rule{margin:-8px 0 0;font-size:15px;font-weight:700;line-height:1.4}
 .dl-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#161B2E;color:#fff;font-size:22px;cursor:pointer}
-.dl-end{position:absolute;inset:0;z-index:3;background:#fff;color:#161B2E;padding:28px 22px;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;max-width:560px;margin:0 auto;animation:dlIn .3s ease-out}
+.dl-end{position:absolute;inset:0;z-index:3;background:#fff;color:#161B2E;padding:28px 22px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 auto;animation:dlIn .25s cubic-bezier(.23,1,.32,1)}.dl-end:before,.dl-end:after{content:"";margin:auto}
 .dl-end p{margin:0;font-size:17px;line-height:1.6}.dl-end h2{margin:6px 0 0;font-size:26px}.dl-end h3{margin:0 0 8px;font-size:20px}
 .dl-hs{font-size:46px!important;font-weight:900;line-height:1.1!important}.dl-sum{font-weight:800}.dl-sm{color:#596071;font-size:15px!important}
 .dl-q{margin-top:10px;padding:16px;border-radius:18px;background:#EEF3F8}.dl-yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -2982,16 +2988,23 @@ body.demo .ru-grid.n7 .ru-town,body.demo .ru-grid.n8 .ru-town{height:clamp(110px
 @media (prefers-reduced-motion:reduce){.dl-end{animation:none}}
 .dl-mid .ru-fs{display:none}
 
+/* 12-22 다듬기: 키 작은 폰에서 아래쪽 '좋아' 단추가 잘리던 것 */
+@media (max-height:720px){.deal .dl-side{padding:10px 18px;gap:8px}.deal .dl-side.r{padding-bottom:max(10px,env(safe-area-inset-top))}.dl-side h3{font-size:18px}.dl-rule{margin-top:-5px;line-height:1.35}.dl-ok{min-height:48px}.dl-pt{font-size:28px}.dl-mid .ru-town{height:clamp(76px,15vh,120px)}}
+@media (max-width:340px){.dl-st>div{gap:4px}.dl-st b{min-width:50px;font-size:21px}}
+
 /* b-d12 교사 설계 → 결과 */
 .tw{margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid #E3E6EC}.tw h3{margin:0 0 10px}
-.tw-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw-2 figure{margin:0;min-width:0}.tw-2 figcaption{margin-top:6px;font-size:14px;font-weight:700;color:#161B2E;word-break:keep-all}
-.tw .ru-town{border-radius:12px;aspect-ratio:4/3}.tw .ru-cap{left:8px;top:8px;font-size:14px;padding:4px 10px}.tw small{font-size:14px;color:#5A6072;line-height:1.45;display:block}
+.tw-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tw-2 figure{margin:0;min-width:0}.tw-2 figcaption{margin-top:6px;font-size:15px;font-weight:700;color:#161B2E;word-break:keep-all}
+.tw .ru-town{border-radius:12px;aspect-ratio:4/3}.tw .ru-cap{left:8px;top:8px;font-size:15px;padding:4px 10px}.tw .ps-d{margin:8px 0 6px}.tw small{font-size:14px;color:#5A6072;line-height:1.45;display:block}
 .tw-rep{margin:14px 0 18px}.tw-rep .ru-town{border-radius:10px;aspect-ratio:21/9;-webkit-print-color-adjust:exact;print-color-adjust:exact}.tw-rep .tw-2{margin:8px 0 10px}
 .tw-tb th:first-child{width:22%;text-align:left}.tw-tb td{width:39%;vertical-align:top}
 .ps-ck li.tip:before{content:"+";color:#596071}
 body.tp-on.demo #lbd-fab.lbd-fab{left:14px;bottom:3px;min-height:32px;padding:0 14px;font-size:14px;background:#fff;color:#161B2E;border:1.5px solid #161B2E;box-shadow:none}
 /* 수업 화면(tp-tools-x)이 #tp 말고 다 숨겨서 오늘 수업 한 장도 안 보이던 것. 아이디를 두 번 써서 이긴다 */
 body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
+
+/* 12-22 다듬기: 오늘 수업 한 장, 화면에서 볼 때만 글자를 키움(인쇄 크기는 그대로) */
+@media screen{.lbd-rep .lbd-rep-pg{font-size:16px}.lbd-rep .lbd-rep-pg h2{font-size:24px}.lbd-rep .lbd-rep-pg h3{font-size:17px;margin-top:22px;padding:5px 10px}.lbd-rep .lbd-rep-m,.lbd-rep .lbd-rep-tb,.lbd-rep .tw-2 figcaption{font-size:15px}.lbd-rep .lbd-rep-tb th,.lbd-rep .lbd-rep-tb td{padding:7px 8px}.lbd-rep .tw-tb th:first-child{width:21%;word-break:keep-all}}
 
 </style>
 
@@ -5595,7 +5608,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
       if (fac) { nums.appendChild(gauge("물고기", s.fish, base.fish, 100)); nums.appendChild(gauge("공장 점수", s.me, base.me, 28)); nums.appendChild(gauge("반 전체 점수", s.total, base.total, Math.max(base.total * 1.6, 1))); }
       else { nums.appendChild(gauge("모인 동전", s.sum, s.thr, G.coins * r1.n)); nums.appendChild(gauge("반 전체 점수", s.total, base.total, (G.coins + G.prize) * r1.n)); }
       nums.appendChild(el("p", { class: "ru-tick", text: fac ? "세로줄은 첫 판이야." : "모인 동전이 세로줄에 닿으면 등대가 켜져." }));
-      var B = state.g.ruBest, n = Object.keys(state.g.ruN || {}).length; best.hidden = n < 2 || !B; if (B) { best.textContent = "돌려 본 것 가운데 반 점수가 가장 큰 규칙: " + ruLab(B.r) + " · " + B.s + "점" + (fac ? "" : ruSim(k, r1, B.r).lit ? " · 등대 켜짐" : " · 등대 꺼짐"); }
+      var B = state.g.ruBest, n = Object.keys(state.g.ruN || {}).length; best.hidden = n < 2 || !B; if (B) { best.textContent = "돌려 본 것 가운데 반 점수가 가장 큰 규칙"; best.appendChild(el("b", { text: ruLab(B.r) + ", 반 전체 " + B.s + "점" + (fac ? "" : ruSim(k, r1, B.r).lit ? ", 등대 켜짐" : ", 등대 꺼짐") })); }
       go.disabled = n < 1; Array.prototype.forEach.call(tb.children, function (b, i) { b.setAttribute("aria-pressed", String(types[i][0] === R.t)); });
     }
     function draw() {
@@ -5603,11 +5616,12 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
       if (!Z) { dial.appendChild(el("p", { class: "ru-non", text: fac ? "규칙 없이 첫 판 그대로 가 보는 거야." : "세금 없이, 각자 내고 싶은 만큼 다시 내 보는 거야." })); return; }
       var out = el("b", { class: "ru-v", text: String(R.v) }), u = R.t === "fine" ? "점" : "개";
       var inp = el("input", { type: "range", id: "ru-dial", min: String(Z[0]), max: String(Z[1]), step: "1", value: String(R.v), "aria-label": R.t === "fine" ? "하나 만들 때마다 낼 세금" : R.t === "cap" ? "한 공장이 만들 수 있는 수" : "한 사람이 낼 세금" });
-      function set1(v) { R.v = Math.max(Z[0], Math.min(Z[1], v)); inp.value = String(R.v); out.textContent = String(R.v); inp.style.setProperty("--p", (100 * (R.v - Z[0]) / (Z[1] - Z[0])) + "%"); put(); }
+      function set1(v) { R.v = Math.max(Z[0], Math.min(Z[1], v)); inp.value = String(R.v); out.textContent = String(R.v); inp.style.setProperty("--p", (100 * (R.v - Z[0]) / (Z[1] - Z[0])) + "%"); ends(); put(); }
+      function ends() { dial.querySelector("#ru-m").setAttribute("aria-disabled", String(R.v <= Z[0])); dial.querySelector("#ru-p").setAttribute("aria-disabled", String(R.v >= Z[1])); }
       inp.addEventListener("input", function () { set1(Number(inp.value)); });
       dial.appendChild(el("p", { class: "ru-say" }, [el("span", { text: R.t === "fine" ? "공장은 하나 만들 때마다 세금" : R.t === "cap" ? "공장 하나는 많아도" : "모두 똑같이 세금" }), out, el("span", { text: u + (R.t === "cap" ? "까지만" : "") })]));
       dial.appendChild(el("div", { class: "ru-row" }, [el("button", { type: "button", class: "ru-pm", id: "ru-m", "aria-label": "하나 내리기", text: "−", onclick: function () { set1(R.v - 1); } }), inp, el("button", { type: "button", class: "ru-pm", id: "ru-p", "aria-label": "하나 올리기", text: "+", onclick: function () { set1(R.v + 1); } })]));
-      inp.style.setProperty("--p", (100 * (R.v - Z[0]) / (Z[1] - Z[0])) + "%");
+      inp.style.setProperty("--p", (100 * (R.v - Z[0]) / (Z[1] - Z[0])) + "%"); ends();
     }
     var go = el("button", { type: "button", class: "primary", id: "ru-go", text: "이 규칙으로 두 번째 판 하기", onclick: function () { state.g.pol = R.t; save(); render(); try { window.scrollTo(0, 0); } catch (e) { /* ignore */ } } });
     var team = cls ? el("div", { class: "ru-team", role: "group", "aria-label": "모둠 번호" }, [el("span", { text: "우리 모둠은" })].concat([1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return el("button", { type: "button", id: "ru-tm" + n, "aria-pressed": String(state.g.team === n), text: String(n), onclick: function (e) { state.g.team = state.g.team === n ? 0 : n; save(); clsPush(); Array.prototype.forEach.call(e.currentTarget.parentNode.querySelectorAll("button"), function (b, i) { b.setAttribute("aria-pressed", String(state.g.team === i + 1)); }); } }); }))) : null;
@@ -5625,7 +5639,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     var by = {}, any = false, L = students().map(function (x) { var r = x.g && ruClean(x.g.rule); return r ? { r: r, m: x.g.team || 0 } : null; }).filter(Boolean);
     any = L.some(function (x) { return x.m; });
     L.forEach(function (x) { var key = any ? "m" + x.m : ruKey(x.r); by[key] = by[key] || { m: any ? x.m : 0, n: 0, c: {} }; by[key].n += 1; var c = by[key].c, rk = ruKey(x.r); c[rk] = c[rk] || { n: 0, r: x.r }; c[rk].n += 1; });
-    return Object.keys(by).map(function (key) { var b = by[key], top = Object.keys(b.c).sort(function (x, y) { return b.c[y].n - b.c[x].n || (x < y ? -1 : 1); })[0]; return { m: b.m, n: b.n, r: b.c[top].r }; })
+    return Object.keys(by).map(function (key) { var b = by[key], top = Object.keys(b.c).sort(function (x, y) { return b.c[y].n - b.c[x].n || (x < y ? -1 : 1); })[0]; return { m: b.m, n: b.n, r: b.c[top].r, any: any }; })
       .sort(function (a, b) { return any ? (a.m || 99) - (b.m || 99) : b.n - a.n; }).slice(0, 8);
   }
   function ruTop(T) {
@@ -5639,7 +5653,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     if (g.ph !== "vote" && g.rule) { V = V.filter(function (v) { return ruKey(v.r) === ruKey(g.rule); }).slice(0, 1); if (!V.length) { V = [{ m: 0, n: 0, r: g.rule }]; } }
     return el("div", { class: "ru-grid n" + V.length, id: "ru-grid" }, V.length ? V.map(function (v, i) {
       var s = ruSim(T.set, g.res1, v.r), t = ruTown(T.set, "tv"); t.ruSet(s);
-      return el("button", { type: "button", class: "ru-v1", id: "ru-v" + i, disabled: g.ph !== "vote", onclick: function () { ruStart(v.r); } }, [t, el("span", { class: "ru-l" }, [el("b", { text: v.m ? v.m + "모둠" : CLS.demo && v.n ? "옆 폰" : v.n ? v.n + "명" : "고른 규칙" }), el("strong", { text: ruLab(v.r) }), el("em", { text: "반 전체 " + s.total + "점" })])]);
+      return el("button", { type: "button", class: "ru-v1", id: "ru-v" + i, disabled: g.ph !== "vote", onclick: function () { ruStart(v.r); } }, [t, el("span", { class: "ru-l" }, [el("b", { text: v.m ? v.m + "모둠" : CLS.demo && v.n ? "옆 폰" : v.any ? "모둠 없음" : v.n ? v.n + "명" : "고른 규칙" }), el("strong", { text: ruLab(v.r) }), el("em", { text: "반 전체 " + s.total + "점" })])]);
     }) : [el("p", { class: "ru-none", text: "폰에서 규칙을 만들면 마을이 하나씩 여기에 떠." })]);
   }
   /* ================= b-d12 (12-22): 짝이랑 흥정하기 (2차시) =================
@@ -5663,15 +5677,16 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     function stepper(id, lab, val, go) {
       var v = el("b"), l = el("span", { text: lab });
       function mv(n) { go(n); d.ok = {}; draw(); }
-      return { l: l, v: v, val: val, n: el("div", { class: "dl-st" }, [l, el("div", null, [el("button", { type: "button", id: id + "-m", "aria-label": "내리기", text: "−", onclick: function () { mv(-1); } }), v, el("button", { type: "button", id: id + "-p", "aria-label": "올리기", text: "+", onclick: function () { mv(1); } })])]) };
+      var dn = el("button", { type: "button", id: id + "-m", "aria-label": "내리기", text: "−", onclick: function () { mv(-1); } }), up = el("button", { type: "button", id: id + "-p", "aria-label": "올리기", text: "+", onclick: function () { mv(1); } });
+      return { l: l, v: v, val: val, ends: function (a, b) { dn.setAttribute("aria-disabled", String(a)); up.setAttribute("aria-disabled", String(b)); }, n: el("div", { class: "dl-st" }, [l, el("div", null, [dn, v, up])]) };
     }
-    var A = side("r"), B = side("f"), board = el("div", { class: "dl-board" }, [A, el("div", { class: "dl-mid" }, [town]), B]);
+    var A = side("r"), B = side("f"), board = el("div", { class: "dl-board" }, [A, el("div", { class: "dl-mid" }, [town, el("button", { type: "button", class: "dl-x", id: "deal-x", "aria-label": "그만하기", text: "×", onclick: close })]), B]);
     function draw() {
       var s = dealPts(d), n = dealNo(d.own), fish = 100 - 16 * d.q;
       town.ruSet({ clean: ruMurk(fish), fish: fish }, "물고기 " + fish + "마리");
       sides.r.ctl.l.textContent = d.own === "river" ? "공장이 줄 물고기값" : "공장에 줄 값";
       ["f", "r"].forEach(function (k) {
-        var S = sides[k]; S.ctl.v.textContent = S.ctl.val(); S.pts.textContent = s[k] + "점"; S.pts.classList.toggle("up", s[k] > n[k]); S.no.textContent = "약속 안 하면 " + n[k] + "점";
+        var S = sides[k]; S.ctl.v.textContent = S.ctl.val(); S.ctl.ends(k === "f" ? d.q <= 1 : d.m <= 0, k === "f" ? d.q >= 5 : d.m >= 30); S.pts.textContent = s[k] + "점"; S.pts.classList.toggle("up", s[k] > n[k]); S.no.textContent = "약속 안 하면 " + n[k] + "점";
         S.ok.textContent = d.ok[k] ? "좋아! 짝을 기다리는 중" : "이 약속, 좋아"; S.ok.setAttribute("aria-pressed", String(!!d.ok[k]));
       });
       sides.f.rule.textContent = d.own === "river" ? "강은 주민 거야. 허락을 받아야 만들 수 있어." : "이번엔 공장이 강을 쓸 권리를 가졌어.";
@@ -5699,7 +5714,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     }
     var intro = el("div", { class: "dl-end dl-in" }, [town.cloneNode(true), el("h2", { text: "짝이랑 흥정하기" }), el("p", { text: "폰을 둘 사이에 놓고 마주 앉아. 아래쪽은 공장 주인, 위쪽은 강 아래 주민이야." }), el("p", { text: "몇 개를 만들지, 물고기값을 얼마로 할지 말로 정해. 둘 다 ‘좋아’를 눌러야 약속이 돼." }), el("p", { class: "dl-sm", text: "혼자면 두 자리를 다 맡아 봐." }),
       el("button", { type: "button", class: "primary", id: "deal-go", text: "흥정 시작", onclick: function () { intro.remove(); } }), el("button", { type: "button", class: "ghost", id: "deal-x0", text: "다음에 하기", onclick: close })]);
-    o.appendChild(board); o.appendChild(el("button", { type: "button", class: "dl-x", id: "deal-x", "aria-label": "그만하기", text: "×", onclick: close })); o.appendChild(intro); draw(); intro.querySelector(".hi").style.opacity = "1"; intro.querySelector(".ru-cap").remove();
+    o.appendChild(board); o.appendChild(intro); draw(); intro.querySelector(".hi").style.opacity = "1"; intro.querySelector(".ru-cap").remove(); intro.querySelector(".ru-fs").remove();
   }
   function dealNote(push) {
     var D = state.deal; if (setKey !== "social" || !D || !D.done || !(D.log || []).length) { return false; }
@@ -5714,10 +5729,10 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     var a = ruTown(k, "ps1"), b = ruTown(k, "ps1"), l1, l2, s1, s2, foot;
     if (k === "social") {
       var fine = PS.p.fine || 6, r1 = { qs: twSample(PS.n, k), nr: 0 }; s1 = ruSim(k, r1, { t: "none", v: 0 }); s2 = ruSim(k, r1, { t: "fine", v: fine });
-      l1 = "첫 판 · 세금 없음"; l2 = "세금 " + fine + "점이면"; foot = "학생 폰의 ‘규칙 만들기’가 세금 " + fine + "점에서 시작해.";
+      l1 = "첫 판, 세금 없음"; l2 = "세금 " + fine + "점이면"; foot = "학생 폰의 ‘규칙 만들기’가 세금 " + fine + "점에서 시작해.";
     } else {
-      var cut = PS.p.cut || 0.7, f = planLight(PS.n, cut), t = Math.round(cut * 10); s1 = { clean: 1 - f / 100, cap: "켜질 때 " + (100 - f) + "%" }; s2 = { clean: 1, lit: true };
-      l1 = "첫 판 · 각자 내고 싶은 만큼"; l2 = "세금 " + t + "개씩 걷으면"; foot = "학생이 ‘규칙 만들기’에서 세금을 " + t + "개까지 올려야 등대가 켜져.";
+      var cut = PS.p.cut || 0.7, f = planLight(PS.n, cut), t = Math.round(cut * 10); s1 = { clean: 1 - f / 100, cap: "켜질 확률 " + (100 - f) + "%" }; s2 = { clean: 1, lit: true };
+      l1 = "첫 판, 각자 내고 싶은 만큼"; l2 = "세금 " + t + "개씩 걷으면"; foot = "학생이 ‘규칙 만들기’에서 세금을 " + t + "개까지 올려야 등대가 켜져.";
     }
     var prev = PS.tw && PS.tw.k === k ? PS.tw : { s1: s1, s2: s2 }; PS.tw = { k: k, s1: s1, s2: s2 };
     a.ruSet(prev.s1, s1.cap); b.ruSet(prev.s2, s2.cap); window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { a.ruSet(s1, s1.cap); b.ruSet(s2, s2.cap); }); });
@@ -5728,19 +5743,19 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     var T = teach.T, k = T.set, s = SETS[k], g = T.g || {}, own = CLS.demo ? null : planLoad(k), n = students().length, pct = (T.stats && T.stats.pct) || {};
     var cs = (s.cases || []).filter(function (c) { return !c.ours && !/^우리 반/.test(c.who || ""); }), tw = cs.filter(function (c) { return !c.real; });
     var rows = [], split = cs.slice().sort(function (a, b) { return Math.abs((pct[a.id] || 0) - 50) - Math.abs((pct[b.id] || 0) - 50); })[0];
-    rows.push(["비교할 사연 " + cs.length + "편 (닮은꼴 " + tw.length + "편)", cs.map(function (c) { return c.who; }).join(", "), n && split && T.open >= 1 ? "가장 갈린 사연은 「" + split.who + "」, " + (pct[split.id] || 0) + "%가 같은 종류로 넣음" : "아직 기록이 없어요"]);
+    rows.push(["비교할 사연 " + cs.length + "편 (닮은꼴 " + tw.length + "편)", cs.map(function (c) { return c.who; }).join(", "), n && split && T.open >= 1 ? "가장 갈린 사연은 ‘" + split.who + "’, " + (pct[split.id] || 0) + "%가 같은 종류로 넣음" : "아직 기록이 없어요"]);
     if (planHasNum(k)) {
       var fac = k === "social", set1 = fac ? "규칙 만들기 시작 세금 " + ((T.plan && T.plan.fine) || 6) + "점" : "등대가 켜지는 기준 " + Math.round(GAME["public"].cut * 100) + "%";
-      var got = !g.res1 ? "게임을 안 했어요" : (fac ? "물고기 " + g.res1.fish + "마리" : "등대 " + (g.res1.lit ? "켜짐" : "꺼짐")) + (g.res2 ? " → 반이 고른 규칙 「" + polLabel(k, g.pol) + "」 → " + (fac ? "물고기 " + g.res2.fish + "마리" : "등대 " + (g.res2.lit ? "켜짐" : "꺼짐")) : " (두 번째 판은 안 했어요)");
+      var got = !g.res1 ? "게임을 안 했어요" : (fac ? "첫 판 물고기 " + g.res1.fish + "마리" : "첫 판 등대 " + (g.res1.lit ? "켜짐" : "꺼짐")) + (g.res2 ? ", 두 번째 판 " + (fac ? g.res2.fish + "마리" : g.res2.lit ? "켜짐" : "꺼짐") + ". 반이 고른 규칙은 ‘" + polLabel(k, g.pol) + "’" : " (두 번째 판은 안 했어요)");
       rows.push(["숫자", set1, got]);
     }
     var L = JD[k] || [], bad = L.map(function (c) { var v = (T.jdp || {})[c.id] || [0, 0], t = v[0] + v[1]; return { c: c, p: t ? Math.round(100 * (c.g ? v[1] : v[0]) / t) : -1 }; }).filter(function (x) { return x.p >= 0; }).sort(function (a, b) { return b.p - a.p; })[0];
-    rows.push(["물을 말", planQ(T), bad ? "사건 「" + bad.c.s + "」에서 " + bad.p + "%가 설계와 다르게 봄" : "사건 판정 기록이 없어요"]);
+    rows.push(["물을 말", planQ(T), bad ? "사건 ‘" + bad.c.s + "’에서 " + bad.p + "%가 설계와 다르게 봄" : "사건 판정 기록이 없어요"]);
     rows.push(["이렇게 짠 까닭", own && own.why ? own.why : "(판 짜기에서 안 적었어요)", "뜻대로 됐나요? ______________________"]);
     var box = el("section", { class: "tw-rep", id: "tw-rep" }, [el("h3", { text: "내가 짠 판 → 우리 반에서 생긴 일" })]);
     if (g.res1 && planHasNum(k)) {
       var fig = function (r, t) { var x = ruTown(k, "rep"); x.ruSet(k === "social" ? { clean: ruMurk(r.fish), fish: r.fish } : { clean: r.lit ? 1 : 0, lit: r.lit }); return el("figure", null, [x, el("figcaption", { text: t })]); };
-      box.appendChild(el("div", { class: "tw-2" }, [fig(g.res1, "첫 판"), g.res2 ? fig(g.res2, "두 번째 판 · " + polLabel(k, g.pol)) : null]));
+      box.appendChild(el("div", { class: "tw-2" }, [fig(g.res1, "첫 판"), g.res2 ? fig(g.res2, "두 번째 판, " + polLabel(k, g.pol)) : null]));
     }
     box.appendChild(el("table", { class: "lbd-rep-tb tw-tb" }, [el("tr", null, [el("th", { text: "" }), el("th", { text: "내가 짠 것" }), el("th", { text: "우리 반에서 생긴 일" })])].concat(rows.map(function (r) { return el("tr", null, [el("th", { text: r[0] }), el("td", { text: r[1] }), el("td", { text: r[2] })]); }))));
     return box;
@@ -8557,7 +8572,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
 
   /* 필기본: 시점 바꿔 쓰기 (마지막 칸) · 교사 메모 한 줄 · 숨은 사연 */
   function scNotePov(push) {
-    var t = SC_POV[setKey]; if (!t) { return; }
+    var t = SC_POV[setKey]; if (!t || !(state.pov || []).some(function (x) { return (x || "").trim(); })) { return; }
     push(el("h4", { class: "nt-h" }, [el("span", { class: "nt-h-in", text: "시점 바꿔 쓰기" })]), true);
     var bb = bubble([[t, ""]], 0), bub = bb.querySelector(".me-bub");
     bub.classList.add("me-blank");
@@ -9805,6 +9820,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     var out = [], h = el("h4", { class: "nt-h" }, [el("span", { class: "nt-h-in", text: "사건 더 판정해 보기 · 과제 · 안 해도 됨" })]); h.setAttribute("data-keep", "next"); out.push(h);
     out.push(el("p", null, [el("b", { text: "‘" + base.who + "’ 사연: " }), base.text]));
     M.ev.forEach(function (x, i) { out.push(el("p", { class: "nt-li" }, [el("span", { class: "no", text: "사건 " + (i + 1) + " " }), x[1], el("b", { text: "  → 이 사연과 같은 종류 / 다른 종류  왜? ____________" })])); });
+    out.slice(0, -1).forEach(function (n) { n.setAttribute("data-keep", "next"); });
     return out;
   }
   /* ---- 길잡이 (디자인 2부 명세 9절, 콘텐츠부 화면안내_문구_v1.md 7·8절): 무명이 한 줄 · 오늘의 길 · 잇는 말 · 오늘 할 일 · 같은 종류란? ---- */
@@ -11025,9 +11041,8 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     var add = function (box, tag, cls, txt) { var e = el(tag, { class: cls || "", text: txt }); box.appendChild(e); return e; };
     var pg = el("div", { class: "lbd-rep-pg" });
     var d = new Date(), ds = d.getFullYear() + ". " + (d.getMonth() + 1) + ". " + d.getDate() + ".";
-    add(pg, "p", "lbd-rep-k", "물빛동 · 오늘 수업 한 장 · 선생님용");
-    add(pg, "h2", "", (S.term ? S.term + " 차시" : "오늘 수업") + " · 반 코드 " + (CLS.code || "-") + " · " + ds);
-    add(pg, "p", "lbd-rep-m", "들어온 학생 " + n + "명 · 학생 이름 없이 모은 기록이에요. 앱은 채점하지 않아요. 아래 '다시 볼 곳'은 숫자만 보고 고른 후보이고, 무엇을 다룰지는 선생님이 정해요.");
+    add(pg, "h2", "", "오늘 수업 한 장" + (S.term ? ", " + S.term + " 차시" : ""));
+    add(pg, "p", "lbd-rep-m", ds + " 반 코드 " + (CLS.code || "-") + ", 들어온 학생 " + n + "명. 학생 이름 없이 모은 기록이에요. 앱은 채점하지 않아요. 아래 ‘다시 볼 곳’은 숫자만 보고 고른 후보이고, 무엇을 다룰지는 선생님이 정해요.");
     try { pg.appendChild(twReport()); } catch (e) { /* ignore */ }
     var hints = [];
     // 1) 게임 결과
@@ -11045,8 +11060,8 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
       cases.forEach(function (c) {
         var v = pct[c.id] || 0, real = !!c.real;
         tb.appendChild(el("tr", null, [el("td", { text: c.who || c.id }), el("td", { text: real ? "같은 종류" : "닮은꼴·다른 종류" }), el("td", { text: v + "%" })]));
-        if (!real && v >= 40) { hints.push("닮은꼴 사연 「" + (c.who || c.id) + "」: " + v + "%가 같은 종류로 넣음 → \"이 사연엔 요소 가운데 무엇이 없지?\""); }
-        if (real && n && v < 50) { hints.push("같은 종류 사연 「" + (c.who || c.id) + "」: " + v + "%만 넣음 → 겉이 달라서 놓쳤을 수 있어요"); }
+        if (!real && v >= 40) { hints.push("닮은꼴 사연 ‘" + (c.who || c.id) + "’: " + v + "%가 같은 종류로 넣음 → \"이 사연엔 요소 가운데 무엇이 없지?\""); }
+        if (real && n && v < 50) { hints.push("같은 종류 사연 ‘" + (c.who || c.id) + "’: " + v + "%만 넣음 → 겉이 달라서 놓쳤을 수 있어요"); }
       });
       pg.appendChild(tb);
     }
@@ -11060,7 +11075,7 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
         if (!y && !no) { return; }
         tb2.appendChild(el("tr", null, [el("td", { text: clip(c.t, 46) }), el("td", { text: c.g ? "같은 종류" : "다른 종류" }), el("td", { text: y + " / " + no }), el("td", { text: su[1] ? Math.round(100 * su[0] / su[1]) + "%" : "-" })]));
         var wrong = c.g ? no : y, tot = y + no;
-        if (tot && wrong / tot >= 0.4) { hints.push("사건 「" + clip(c.s || c.t, 18) + "」: " + Math.round(100 * wrong / tot) + "%가 설계와 다르게 봄 → 이 카드로 한 번 더 이야기"); }
+        if (tot && wrong / tot >= 0.4) { hints.push("사건 ‘" + clip(c.s || c.t, 18) + "’: " + Math.round(100 * wrong / tot) + "%가 설계와 다르게 봄 → 이 카드로 한 번 더 이야기"); }
       });
       pg.appendChild(tb2);
     }
@@ -11068,8 +11083,8 @@ body.tp-on.tp-tools-x>#lbd-rep#lbd-rep{display:block!important}
     var ng = (typeof nameGroups === "function") ? nameGroups() : [];
     if (ng.length) {
       add(pg, "h3", "", "4. 우리 반이 지은 이름 (많이 나온 순)");
-      add(pg, "p", "", ng.slice(0, 8).map(function (g) { return g.t + " (" + g.n + ")"; }).join(" · "));
-      if (n >= 6 && ng[0].n / n >= 0.5) { hints.push("이름이 「" + ng[0].t + "」 쪽으로 몰림 → \"이 이름으로 다른 사연도 설명돼?\""); }
+      add(pg, "p", "", ng.slice(0, 8).map(function (g) { return g.t + " (" + g.n + ")"; }).join(", "));
+      if (n >= 6 && ng[0].n / n >= 0.5) { hints.push("이름이 ‘" + ng[0].t + "’ 쪽으로 몰림 → \"이 이름으로 다른 사연도 설명돼?\""); }
     }
     // 5) 더 해 보기
     var withL = all.filter(function (x) { return x.lbd; });
